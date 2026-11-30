@@ -24,12 +24,15 @@ export function StatusBadge({ status, size = 'md' }: Props) {
         },
     };
 
-    const config = statusConfig[status];
+    // Status is free text in the DB, so fall back to a neutral badge with the raw value.
+    const config = statusConfig[status as keyof typeof statusConfig];
     const sizeClasses = size === 'sm' ? 'text-xs px-2 py-0.5' : 'text-sm px-2.5 py-1';
 
     return (
-        <span className={`inline-flex items-center rounded-full border font-medium ${config.className} ${sizeClasses}`}>
-            {t(config.label)}
+        <span
+            className={`inline-flex items-center rounded-full border font-medium ${config?.className ?? statusConfig['not-listed'].className} ${sizeClasses}`}
+        >
+            {config ? t(config.label) : status}
         </span>
     );
 }

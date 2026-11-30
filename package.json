@@ -10,7 +10,8 @@
         "lint": "turbo run lint",
         "lint:fix": "turbo run lint:fix",
         "build": "turbo run build --force",
-        "client": "npm run dev:vite -w @catshelp/client"
+        "client": "npm run dev:vite -w @catshelp/client",
+        "client:mock": "npm run dev:mock -w @catshelp/client"
     },
     "dependencies": {
         "cache-manager": "^7.2.8",

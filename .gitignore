@@ -5,3 +5,5 @@ credentials.json
 .turbo
 .vscode
 package-lock.json
+*.tsbuildinfo
+_figma_code/*

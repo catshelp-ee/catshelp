@@ -1,10 +1,12 @@
-import React, {  useEffect, useState } from 'react';
+import React, { createContext, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useIsMobile } from '@context/is-mobile-context.tsx';
 import { animalsApi } from '@api/animals.service.ts';
 import { Profile } from '@interfaces/profile.ts';
 import { useAlert } from '@context/alert-context.tsx';
 import AdminCatDetails from './admin-cat-details.tsx';
+
+export const AnimalContext = createContext<Profile | null>(null);
 
 const AdminCatProfile: React.FC = () => {
     const { showAlert } = useAlert();
@@ -31,9 +33,11 @@ const AdminCatProfile: React.FC = () => {
 
     return (
         <div className={`flex flex-col flex-1`}>
-            <div className={`flex flex-col ${isMobile ? 'items-center' : ''}`}>
-                {selectedCat && <AdminCatDetails selectedCat={selectedCat} setSelectedCat={setSelectedCat} />}
-            </div>
+            <AnimalContext value={selectedCat}>
+                <div className={`flex flex-col ${isMobile ? 'items-center' : ''}`}>
+                    {selectedCat && <AdminCatDetails />}
+                </div>
+            </AnimalContext>
         </div>
     );
 };

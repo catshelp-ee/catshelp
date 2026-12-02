@@ -12,7 +12,7 @@ readonly class UserDTO
         public string $email,
         public ?string $identity_code,
         public ?string $citizenship,
-        public string $role,
+        public ?string $role,
         public string $created_at,
     ) {}
 

@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\DTOs\Animal\AnimalProfileDTO;
 use App\DTOs\Animal\AnimalProfileImageDTO;
-use App\DTOs\Animal\AnimalSearchCriteriaDTO;
 use App\DTOs\Animal\AnimalSummaryDTO;
 use App\DTOs\TodoDTO;
 use App\Models\Animal;
@@ -33,6 +32,7 @@ class AnimalService
         if (!$animal) {
             return null;
         }
+        
         return AnimalProfileDTO::fromModel($animal, self::getImages($animal));
     }
 
@@ -61,28 +61,28 @@ class AnimalService
 
     public static function updateProfile(array $data)
     {
-        $animal = Animal::find($data['animalId']);
+        $animal = Animal::find($data['id']);
         if (!$animal) {
             throw new \Exception('Animal not found');
         }
 
-        $animal->name = $data['mainInfo']['name'];
-        $animal->birthday = $data['mainInfo']['birthDate'];
-        $animal->profile_title = $data['mainInfo']['name'];
-        $animal->status = $data['mainInfo']['status'];
-        $animal->chip_number = $data['mainInfo']['microchip'];
-        $animal->chip_registered_with_us = $data['mainInfo']['chipRegisteredWithUs'];
-        $animal->description = $data['mainInfo']['description'];
-        $animal->requirements_for_new_family = $data['mainInfo']['specialRequirementsForNewFamily'];
-        $animal->additional_notes = $data['mainInfo']['additionalNotes'];
-        $animal->chronic_conditions = $data['mainInfo']['chronicConditions'];
-        $animal->time_in_care = $data['mainInfo']['fosterStayDuration'] ?? null;
+        $animal->name = $data['name'];
+        $animal->birthday = $data['birthDate'];
+        $animal->profile_title = $data['name'];
+        $animal->status = $data['status'];
+        $animal->chip_number = $data['microchip'];
+        $animal->chip_registered_with_us = $data['chipRegisteredWithUs'];
+        $animal->description = $data['description'];
+        $animal->requirements_for_new_family = $data['specialRequirementsForNewFamily'];
+        $animal->additional_notes = $data['additionalNotes'];
+        $animal->chronic_conditions = $data['chronicConditions'];
+        $animal->time_in_care = $data['fosterStayDuration'] ?? null;
         $animal->listing_title = $data['listingTitle'] ?? null;
         $animal->listing_description = $data['listingDescription'] ?? null;
-        $animal->coat_color = Animal::normalizeOption($data['mainInfo']['coatColor'] ?? null);
-        $animal->coat_length = Animal::normalizeOption($data['mainInfo']['coatLength'] ?? null);
-        $animal->gender = Animal::normalizeOption($data['mainInfo']['gender'] ?? null);
-        $animal->spayed_neutered = Animal::normalizeOption($data['mainInfo']['spayedOrNeutered'] ?? null);
+        $animal->coat_color = Animal::normalizeOption($data['coatColor'] ?? null);
+        $animal->coat_length = Animal::normalizeOption($data['coatLength'] ?? null);
+        $animal->gender = Animal::normalizeOption($data['gender'] ?? null);
+        $animal->spayed_neutered = Animal::normalizeOption($data['spayedOrNeutered'] ?? null);
 
         $personalityInfo = $data['personalityInfo'] ?? [];
 
@@ -102,7 +102,7 @@ class AnimalService
 
         self::saveImages($animal, $data['images'] ?? []);
 
-        return AnimalProfileDTO::fromModel($animal);
+        return $animal;
     }
 
     private static function saveImages(Animal $animal, array $images): void
@@ -166,16 +166,16 @@ class AnimalService
         }
     }
 
-    public static function findAnimal(AnimalSearchCriteriaDTO $criteria)
+    public static function findAnimal(array $criteria)
     {
         $query = Animal::query();
 
-        if (!empty($criteria->name)) {
-            $query->where('name', 'like', '%' . $criteria->name . '%');
+        if (!empty($criteria['name'])) {
+            $query->where('name', 'like', '%' . $criteria['name'] . '%');
         }
 
-        if (!empty($criteria->chipNumber)) {
-            $query->where('chip_number', $criteria->chipNumber);
+        if (!empty($criteria['chip_number'])) {
+            $query->where('chip_number', $criteria['chip_number']);
         }
 
         $animal = $query->first();

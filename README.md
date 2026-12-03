@@ -12,6 +12,9 @@ https://herd.laravel.com/windows
 7. Build the app to before running migrations: ```npm run build```
 8. To run the frontend execute ```npm run client```
 
+# Developing FE with mocks
+Run ```npm run client:mock```
+
 # Reccomended VS code extensions
 Git Graph
 PHP Debug

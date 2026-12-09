@@ -9,6 +9,7 @@ class Treatment extends Model
     public $timestamps = false;
 
     protected $fillable = [
+        'treatment_type',
         'treatment_name',
         'active',
         'confirmed',

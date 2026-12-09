@@ -3,6 +3,7 @@
 namespace App\DTOs\Animal;
 
 use App\Models\Animal;
+use App\Services\TreatmentService;
 
 readonly class AnimalSummaryDTO
 {
@@ -47,7 +48,7 @@ readonly class AnimalSummaryDTO
             medicalOngoing: false,
             overdueCount: $animal->reminders()->where('due_date', '<', now())->count(),
             dueSoonCount: $animal->reminders()->whereBetween('due_date', [now(), now()->addDays(7)])->count(),
-            complexVaccineDate: $animal->treatments->firstWhere('treatment_name', 'COMPLEX_VACCINE')?->next_visit_date?->format('Y-m-d'),
+            complexVaccineDate: $animal->treatments->firstWhere('treatment_type', TreatmentService::COMPLEX_VACCINE)?->next_visit_date?->format('Y-m-d'),
             published: false
         );
     }

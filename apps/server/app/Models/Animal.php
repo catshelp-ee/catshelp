@@ -77,6 +77,16 @@ class Animal extends Model
         'attitude_towards_dogs',
         'attitude_towards_children',
         'suitability_for_indoor_or_outdoor',
+        'location_type',
+        'town',
+        'care_status',
+        'image_link',
+        'cat_room_arrival_date',
+        'adoption_date',
+        'find_location_details',
+        'last_on_facebook',
+        'last_on_website',
+        'other_notes',
         ...self::PERSONALITY_FLAGS,
     ];
 
@@ -85,6 +95,10 @@ class Animal extends Model
         return [
             'birthday' => 'datetime',
             'chip_registered_with_us' => 'boolean',
+            'cat_room_arrival_date' => 'date',
+            'adoption_date' => 'date',
+            'last_on_facebook' => 'date',
+            'last_on_website' => 'date',
             ...array_fill_keys(self::PERSONALITY_FLAGS, 'boolean'),
         ];
     }

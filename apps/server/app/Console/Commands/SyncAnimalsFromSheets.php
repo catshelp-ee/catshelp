@@ -9,6 +9,7 @@ use App\Models\AnimalRescue;
 use App\Models\FosterHome;
 use App\Models\Treatment;
 use App\Models\User;
+use App\Services\TreatmentService;
 use Carbon\Carbon;
 use Google\Client;
 use Google\Service\Sheets;
@@ -22,9 +23,9 @@ class SyncAnimalsFromSheets extends TransactionalCommand
     private const PREVIOUS_DATA_FILE = 'sheets/previous_animals_data.json';
 
     private const TREATMENT_COLUMNS = [
-        'COMPLEX_VACCINE'      => 'KOMPLEKSVAKTSIIN_(nt_Feligen_CRP,_Versifel_CVR,_Nobivac_Tricat_Trio)',
-        'RABIES_VACCINE'       => 'MARUTAUDI_VAKTSIIN_(nt_Feligen_R,_Biocan_R,_Versiguard,_Rabisin_Multi,_Rabisin_R,_Rabigen_Mono,_Purevax_RCP)',
-        'DEWORMING_MEDICATION' => 'USSIROHU/_TURJATILGA_KP',
+        TreatmentService::COMPLEX_VACCINE      => 'KOMPLEKSVAKTSIIN_(nt_Feligen_CRP,_Versifel_CVR,_Nobivac_Tricat_Trio)',
+        TreatmentService::RABIES_VACCINE       => 'MARUTAUDI_VAKTSIIN_(nt_Feligen_R,_Biocan_R,_Versiguard,_Rabisin_Multi,_Rabisin_R,_Rabigen_Mono,_Purevax_RCP)',
+        TreatmentService::DEWORMING_MEDICATION => 'USSIROHU/_TURJATILGA_KP',
     ];
 
     /**
@@ -199,20 +200,10 @@ class SyncAnimalsFromSheets extends TransactionalCommand
             $animal->fosterHomes()->syncWithoutDetaching([$fosterHome->id]);
         }
 
-        foreach (self::TREATMENT_COLUMNS as $treatmentName => $column) {
-            $dateStr   = $row[$column] ?? '';
-            $visitDate = $dateStr ? $this->parseDate($dateStr) : now()->subYear();
-            //Sometimes $dateStr is an invalid string
-            $visitDate = $visitDate ?? now()->subYear();
-
-            Treatment::updateOrCreate(
-                ['animal_id' => $animal->id, 'treatment_name' => $treatmentName],
-                [
-                    'visit_date'      => $visitDate,
-                    'next_visit_date' => $visitDate->copy()->addYear(),
-                    'active'          => true,
-                ]
-            );
+        foreach (self::TREATMENT_COLUMNS as $treatmentType => $column) {
+            // Sometimes the cell holds an invalid date: treat it as unknown.
+            $visitDate = $this->parseDate($row[$column] ?? null);
+            TreatmentService::syncFromSheet($animal, $treatmentType, $visitDate);
         }
     }
 

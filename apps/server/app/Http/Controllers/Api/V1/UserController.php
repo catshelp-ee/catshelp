@@ -68,10 +68,10 @@ class UserController extends Controller
     }
 
     /**
-     * Display the todos of all the user's animals, grouped by due date.
+     * Display the reminders of all the user's animals, grouped by due date.
      */
-    public function getUserTodos(string $id)
+    public function getUserReminders(string $id)
     {
-        return response()->json(UserService::getUserTodos($id));
+        return response()->json(UserService::getUserReminders($id));
     }
 }

@@ -1,11 +1,11 @@
-export interface AnimalTodos {
-    today: AnimalTodo[];
-    soon: AnimalTodo[];
-    later: AnimalTodo[];
-    completed: AnimalTodo[];
+export interface AnimalReminders {
+    today: AnimalReminder[];
+    soon: AnimalReminder[];
+    later: AnimalReminder[];
+    completed: AnimalReminder[];
 }
 
-export interface AnimalTodo {
+export interface AnimalReminder {
     id: number;
     animal_id: number;
     message: string;

@@ -3,7 +3,7 @@
  * Shapes mirror the client interfaces in src/interfaces.
  */
 import type { AnimalSummary } from '../src/interfaces/animal-summary.ts';
-import type { AnimalTodo, AnimalTodos } from '../src/interfaces/animal-todo.ts';
+import type { AnimalReminder, AnimalReminders } from '../src/interfaces/animal-reminder.ts';
 import type { PersonalityInfoDto, Profile } from '../src/interfaces/profile.ts';
 import type { User } from '../src/interfaces/user.ts';
 
@@ -76,9 +76,9 @@ const emptyPersonality = (): PersonalityInfoDto => ({
     suitabilityForIndoorOrOutdoor: '',
 });
 
-let nextTodoId = 1;
-/** Mirrors the todo types in apps/server/app/DTOs/TodoDTO.php. */
-const TODO_TYPES = {
+let nextReminderId = 1;
+/** Mirrors the reminder types in apps/server/app/DTOs/ReminderDTO.php. */
+const REMINDER_TYPES = {
     VAC: {
         message: 'Broneeri veterinaari juures vaktsineerimise aeg',
         action_label: 'Broneeri aeg',
@@ -96,9 +96,9 @@ const TODO_TYPES = {
     },
 } as const;
 
-const todo = (type: keyof typeof TODO_TYPES, animalName: string, dueInDays: number, completed = false): AnimalTodo => ({
-    id: nextTodoId++,
-    ...TODO_TYPES[type],
+const reminder = (type: keyof typeof REMINDER_TYPES, animalName: string, dueInDays: number, completed = false): AnimalReminder => ({
+    id: nextReminderId++,
+    ...REMINDER_TYPES[type],
     // The backend sets assignee to the animal's name.
     assignee: animalName,
     due_date: daysFromNow(dueInDays),
@@ -109,7 +109,7 @@ export type MockDb = {
     currentUserId: number | null;
     /** User that logging in (Google / magic link) signs in as. */
     loginUserId: number;
-    cats: Map<number, { seed: SeedCat; profile: Profile; todos: AnimalTodo[] }>;
+    cats: Map<number, { seed: SeedCat; profile: Profile; reminders: AnimalReminder[] }>;
     nextAnimalId: number;
     nextImageId: number;
 };
@@ -150,25 +150,25 @@ export const createDb = (currentUserId: number): MockDb => {
         };
 
         // One per bucket: overdue/today, soon, later, and a recently completed one
-        // (the backend keeps completed todos visible for 2 weeks).
-        const todos: AnimalTodo[] = [
-            todo('DEWORM', cat.name, -2),
-            todo('VAC', cat.name, 0),
-            todo('RABIES-VAC', cat.name, 5),
-            todo('VAC', cat.name, 60),
-            todo('DEWORM', cat.name, -10, true),
+        // (the backend keeps completed reminders visible for 2 weeks).
+        const reminders: AnimalReminder[] = [
+            reminder('DEWORM', cat.name, -2),
+            reminder('VAC', cat.name, 0),
+            reminder('RABIES-VAC', cat.name, 5),
+            reminder('VAC', cat.name, 60),
+            reminder('DEWORM', cat.name, -10, true),
         ];
 
-        cats.set(cat.id, { seed: cat, profile, todos });
+        cats.set(cat.id, { seed: cat, profile, reminders });
     }
 
     return { currentUserId, loginUserId: currentUserId, cats, nextAnimalId: seed.length + 1, nextImageId: 1000 };
 };
 
 export const toSummary = (db: MockDb, id: number): AnimalSummary => {
-    const { seed: cat, profile, todos } = db.cats.get(id)!;
+    const { seed: cat, profile, reminders } = db.cats.get(id)!;
     const now = Date.now();
-    const open = todos.filter((t) => !t.completed_date);
+    const open = reminders.filter((t) => !t.completed_date);
     const foster = users.find((u) => u.id === cat.fosterUserId);
     return {
         id,
@@ -192,12 +192,12 @@ export const toSummary = (db: MockDb, id: number): AnimalSummary => {
     };
 };
 
-export const groupTodos = (todos: AnimalTodo[]): AnimalTodos => {
+export const groupReminders = (reminders: AnimalReminder[]): AnimalReminders => {
     const startOfToday = new Date();
     startOfToday.setHours(0, 0, 0, 0);
     const endOfToday = startOfToday.getTime() + DAY;
-    const result: AnimalTodos = { today: [], soon: [], later: [], completed: [] };
-    for (const t of todos) {
+    const result: AnimalReminders = { today: [], soon: [], later: [], completed: [] };
+    for (const t of reminders) {
         const due = new Date(t.due_date).getTime();
         if (t.completed_date) result.completed.push(t);
         else if (due < endOfToday) result.today.push(t);

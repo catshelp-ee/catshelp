@@ -6,10 +6,10 @@ use App\DTOs\Animal\AnimalProfileDTO;
 use App\DTOs\Animal\AnimalProfileImageDTO;
 use App\DTOs\Animal\AnimalSearchCriteriaDTO;
 use App\DTOs\Animal\AnimalSummaryDTO;
-use App\DTOs\TodoDTO;
+use App\DTOs\ReminderDTO;
 use App\Models\Animal;
 use App\Models\File;
-use App\Models\Todo;
+use App\Models\Reminder;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Carbon\Carbon;
@@ -19,7 +19,7 @@ class AnimalService
 {
     public static function getProfiles()
     {
-        $animals = Animal::with(['files', 'rescues', 'fosterHomes.user', 'treatments', 'todos'])->get();
+        $animals = Animal::with(['files', 'rescues', 'fosterHomes.user', 'treatments', 'reminders'])->get();
         $dtos = [];
         foreach ($animals as $animal) {
             $dtos[] = AnimalSummaryDTO::fromModel($animal);
@@ -186,18 +186,18 @@ class AnimalService
         return null;
     }
 
-    public static function getTodos(int $id)
+    public static function getReminders(int $id)
     {
-        $todos = Todo::with('animal')->where('animal_id', $id)->get();
+        $reminders = Reminder::with('animal')->where('animal_id', $id)->get();
 
-        return self::groupTodos($todos);
+        return self::groupReminders($reminders);
     }
 
     /**
-     * Group todos into today / soon / later / completed buckets.
-     * Each todo must have its `animal` relation available.
+     * Group reminders into today / soon / later / completed buckets.
+     * Each reminder must have its `animal` relation available.
      */
-    public static function groupTodos(iterable $todos): array
+    public static function groupReminders(iterable $reminders): array
     {
         $now = Carbon::now()->startOfDay();
 
@@ -208,23 +208,23 @@ class AnimalService
             'completed' => [],
         ];
 
-        foreach ($todos as $todo) {
+        foreach ($reminders as $reminder) {
 
-            $model = TodoDTO::fromModel($todo, $todo->animal?->name ?? '');
+            $model = ReminderDTO::fromModel($reminder, $reminder->animal?->name ?? '');
 
             if ($model == null){
                 continue;
             }
 
-            $twoWeeksAgo = Carbon::parse($todo->due_date)->subWeeks(2)->startOfDay();
+            $twoWeeksAgo = Carbon::parse($reminder->due_date)->subWeeks(2)->startOfDay();
 
             // completed always wins
-            if (!empty($todo->completed_date)) {
+            if (!empty($reminder->completed_date)) {
                 $grouped['completed'][] = $model;
                 continue;
             }
 
-            $date = Carbon::parse($todo->due_date);
+            $date = Carbon::parse($reminder->due_date);
 
             // today or past → today
             if ($date <= $now) {
@@ -245,9 +245,9 @@ class AnimalService
         return $grouped;
     }
 
-    public static function updateTodo(int $id, array $data)
+    public static function updateReminder(int $id, array $data)
     {
-        $todo = Todo::findOrFail($id);
+        $reminder = Reminder::findOrFail($id);
 
         // If marking as completed, auto-set timestamp if not provided
         if (isset($data['completed_date']) && !$data['completed_date']) {
@@ -255,13 +255,13 @@ class AnimalService
         }
 
         // Optional: enforce completion logic
-        if (!empty($data['completed_date']) && !$todo->completed_date) {
+        if (!empty($data['completed_date']) && !$reminder->completed_date) {
             $data['completed_date'] = Carbon::now();
         }
 
-        $todo->update($data);
+        $reminder->update($data);
 
-        return $todo->fresh();
+        return $reminder->fresh();
     }
 
 }

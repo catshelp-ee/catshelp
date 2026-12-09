@@ -1,5 +1,6 @@
 import { makeAutoObservable, runInAction } from 'mobx';
-import axios from 'axios';
+import { authApi } from '@api/auth.service.ts';
+import { usersApi } from '@api/users.service.ts';
 import type { User } from '@interfaces/user.ts';
 
 class AuthStore {
@@ -30,8 +31,8 @@ class AuthStore {
             return this.userFetchPromise;
         }
 
-        this.userFetchPromise = axios.get<User>('/api/users/me')
-            .then(({ data }) => {
+        this.userFetchPromise = usersApi.getMe()
+            .then((data) => {
                 if (!data) {
                     throw new Error('Failed to fetch user');
                 }
@@ -60,7 +61,7 @@ class AuthStore {
      * Function to log out of both Portal and Hub. Ignores any errors with logging out of Hub.
      */
     public async logout() {
-        await axios.post('/api/auth/logout');
+        await authApi.logout();
         window.location.href = "/login";
     }
 

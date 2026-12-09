@@ -7,7 +7,7 @@ import { Label } from '@components/ui/label.tsx';
 import { Textarea } from '@components/ui/textarea.tsx';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select.tsx';
 import { useAlert } from '@context/alert-context.tsx';
-import axios from 'axios';
+import { animalsApi } from '@api/animals.service.ts';
 import React, { useState } from 'react';
 import { Save, Upload, Star, Trash2 } from "lucide-react";
 import { readFileAsDataURL, resizeImage } from "@utils/image-utils.ts";
@@ -667,7 +667,7 @@ const CatDetails: React.FC<{
         const handleSave = async () => {
             console.log('Salvestatud kassiprofiil:', selectedCat);
             if (selectedCat) {
-                await axios.put("/api/animals", selectedCat).then(() => {
+                await animalsApi.updateAnimal(selectedCat).then(() => {
                     showAlert('Success', t('saveSuccess'));
                 }).catch((error) => {
                     showAlert('Error', t('saveError'));

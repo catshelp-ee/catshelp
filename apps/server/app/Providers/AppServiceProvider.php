@@ -22,6 +22,6 @@ class AppServiceProvider extends ServiceProvider
     {
         Schedule::command('command:tokens:prune-revoked')->daily();
         Schedule::command('command:animals:sync-from-sheets')->everyTenMinutes();
-        Schedule::command('command:todos:create-from-treatments')->daily();
+        Schedule::command('command:reminders:create-from-treatments')->daily();
     }
 }

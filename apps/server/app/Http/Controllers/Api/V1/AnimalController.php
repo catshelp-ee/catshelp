@@ -66,13 +66,13 @@ class AnimalController extends Controller
         );
     }
 
-    public function todos(int $id)
+    public function reminders(int $id)
     {
-        return response()->json(AnimalService::getTodos($id));
+        return response()->json(AnimalService::getReminders($id));
     }
 
-    public function updateTodo(Request $request, int $id){
-        return response()->json(AnimalService::updateTodo($id, $request->all()));
+    public function updateReminder(Request $request, int $id){
+        return response()->json(AnimalService::updateReminder($id, $request->all()));
     }
 
     public function findAnimal(Request $request) {

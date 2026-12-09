@@ -1,10 +1,10 @@
 import { animalsApi } from '@api/animals.service.ts';
+import type { AnimalReminder } from '@interfaces/animal-reminder.ts';
 import type { AnimalSummary } from '@interfaces/animal-summary.ts';
-import type { AnimalTodo } from '@interfaces/animal-todo.ts';
 import { useEffect, useState } from 'react';
 
-export function useTodos(animals: AnimalSummary[]) {
-    const [todos, setTodos] = useState([]);
+export function useReminders(animals: AnimalSummary[]) {
+    const [reminders, setReminders] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<Error | null>(null);
 
@@ -16,24 +16,24 @@ export function useTodos(animals: AnimalSummary[]) {
 
         // Prevent state updates after component unmounts
         // Example: User navigates away at 100ms, API returns at 500ms
-        // Without this check, setTodos() would run on unmounted component → warning/error
+        // Without this check, setReminders() would run on unmounted component → warning/error
         let isMounted = true;
 
-        const fetchTodos = async () => {
+        const fetchReminders = async () => {
             setLoading(true);
             setError(null);
 
             try {
-                const allTodos: AnimalTodo[] = [];
+                const allReminders: AnimalReminder[] = [];
                 for (let i = 0; i < animals.length; i++) {
                     const animalSummary = animals[i];
 
-                    const todos = await animalsApi.getTodos(animalSummary.id);
-                    allTodos.push(...todos);
+                    const reminders = await animalsApi.getReminders(animalSummary.id);
+                    allReminders.push(...reminders);
                 }
 
                 if (isMounted) {
-                    setTodos(allTodos);
+                    setReminders(allReminders);
                 }
             } catch (e) {
                 if (isMounted) {
@@ -46,12 +46,12 @@ export function useTodos(animals: AnimalSummary[]) {
             }
         };
 
-        fetchTodos();
+        fetchReminders();
 
         return () => {
             isMounted = false;
         };
     }, [animals]);
 
-    return { todos, loading, error };
+    return { reminders, loading, error };
 }

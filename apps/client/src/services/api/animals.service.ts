@@ -1,17 +1,27 @@
-import { AnimalSummary } from '@interfaces/animal-summary.ts';
-import type { AnimalTodo, AnimalTodos } from '@interfaces/animal-todo.ts';
-import { Profile } from '@interfaces/profile.ts';
+import type { AnimalReminder, AnimalReminders } from '@interfaces/animal-reminder.ts';
+import type { AnimalSummary } from '@interfaces/animal-summary.ts';
+import type { Profile } from '@interfaces/profile.ts';
 import axios from 'axios';
 
+export type CreateAnimalPayload = {
+    notes: string;
+    location: string;
+    state: string;
+};
+
 export const animalsApi = {
-    getTodos: (animalId: number): Promise<AnimalTodos> => axios.get<AnimalTodos>(`/api/animals/${animalId}/todos`).then((r) => r.data),
-    completeTodo: (todoId: number): Promise<AnimalTodo> =>
+    getReminders: (animalId: number): Promise<AnimalReminders> => axios.get<AnimalReminders>(`/api/animals/${animalId}/reminders`).then((r) => r.data),
+    completeReminder: (reminderId: number): Promise<AnimalReminder> =>
         axios
-            .put(`/api/animals/todos/${todoId}`, {
+            .put(`/api/animals/reminders/${reminderId}`, {
                 completed_date: new Date().toISOString(),
             })
             .then((r) => r.data),
 
     getAnimal: (animalId: number): Promise<Profile> => axios.get<Profile>(`/api/animals/${animalId}/profile`).then((r) => r.data),
     getAnimals: (): Promise<AnimalSummary[]> => axios.get<AnimalSummary[]>(`/api/animals`).then((r) => r.data),
+
+    /** Creates a new animal and resolves to its id. */
+    createAnimal: (payload: CreateAnimalPayload): Promise<number> => axios.post<number>('/api/animals', payload, { withCredentials: true }).then((r) => r.data),
+    updateAnimal: (profile: Profile): Promise<Profile> => axios.put<Profile>('/api/animals', profile).then((r) => r.data),
 };

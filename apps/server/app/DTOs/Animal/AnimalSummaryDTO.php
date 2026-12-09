@@ -45,8 +45,8 @@ readonly class AnimalSummaryDTO
             coatColor: $animal->coat_color,
             sterilised: $animal->spayed_neutered === 'JAH',
             medicalOngoing: false,
-            overdueCount: $animal->todos()->where('due_date', '<', now())->count(),
-            dueSoonCount: $animal->todos()->whereBetween('due_date', [now(), now()->addDays(7)])->count(),
+            overdueCount: $animal->reminders()->where('due_date', '<', now())->count(),
+            dueSoonCount: $animal->reminders()->whereBetween('due_date', [now(), now()->addDays(7)])->count(),
             complexVaccineDate: $animal->treatments->firstWhere('treatment_name', 'COMPLEX_VACCINE')?->next_visit_date?->format('Y-m-d'),
             published: false
         );

@@ -1,22 +1,22 @@
 import { useTranslation } from '@hooks/use-translation.tsx';
-import type { AnimalTodo } from '@interfaces/animal-todo.ts';
+import type { AnimalReminder } from '@interfaces/animal-reminder.ts';
 import { Button } from '@mui/material';
 import { formatDate } from '@utils/date-utils.ts';
 import { Check, Clock, CheckSquare } from 'lucide-react';
 
 interface Props {
-    todo: AnimalTodo;
-    completeTask: (todoId: number) => void;
+    reminder: AnimalReminder;
+    completeTask: (reminderId: number) => void;
 }
 
-function Todo({ todo, completeTask }: Props) {
+function Reminder({ reminder, completeTask }: Props) {
     const { t } = useTranslation();
 
-    const isPastDue = new Date(todo.due_date) < new Date();
-    const isToday = new Date(todo.due_date).toDateString() === new Date().toDateString();
+    const isPastDue = new Date(reminder.due_date) < new Date();
+    const isToday = new Date(reminder.due_date).toDateString() === new Date().toDateString();
 
     const getBorderColor = () => {
-        if (todo.completed_date) {
+        if (reminder.completed_date) {
             return 'border-emerald-200 bg-emerald-50/50';
         }
         if (isPastDue) {
@@ -30,7 +30,7 @@ function Todo({ todo, completeTask }: Props) {
 
     // Get cat emoji based on status
     const getCatEmoji = () => {
-        if (todo.completed_date) {
+        if (reminder.completed_date) {
             return '😸'; // Happy cat for done
         }
         if (isPastDue) {
@@ -46,16 +46,16 @@ function Todo({ todo, completeTask }: Props) {
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                         <span className="text-lg">{getCatEmoji()}</span>
-                        <span className="text-sm font-semibold text-gray-700">{todo.assignee || t('you')}</span>
+                        <span className="text-sm font-semibold text-gray-700">{reminder.assignee || t('you')}</span>
                     </div>
-                    <div className="text-sm text-gray-600 font-medium">{formatDate(todo.due_date)}</div>
+                    <div className="text-sm text-gray-600 font-medium">{formatDate(reminder.due_date)}</div>
                 </div>
 
                 {/* Task title */}
-                <div className="text-base font-medium text-gray-900 leading-snug">{todo.message}</div>
+                <div className="text-base font-medium text-gray-900 leading-snug">{reminder.message}</div>
 
                 {/* Status indicator for overdue */}
-                {isPastDue && todo.completed_date === null && (
+                {isPastDue && reminder.completed_date === null && (
                     <div className="flex items-center gap-2 text-sm text-red-600 font-medium">
                         <Clock className="w-4 h-4" />
                         <span>{t('overdue')}</span>
@@ -63,7 +63,7 @@ function Todo({ todo, completeTask }: Props) {
                 )}
 
                 {/* Actions */}
-                {todo.completed_date ? (
+                {reminder.completed_date ? (
                     <div className="flex items-center gap-2 pt-2">
                         <div className="flex items-center gap-2 text-emerald-700 font-semibold">
                             <Check className="w-5 h-5" />
@@ -73,7 +73,7 @@ function Todo({ todo, completeTask }: Props) {
                 ) : (
                     <div className="flex flex-wrap items-center gap-2 pt-2">
                         <Button
-                            href={todo.action_redirect}
+                            href={reminder.action_redirect}
                             target="_blank"
                             rel="noopener noreferrer"
                             sx={{
@@ -88,7 +88,7 @@ function Todo({ todo, completeTask }: Props) {
                                 textTransform: 'none',
                             }}
                         >
-                            {todo.action_label}
+                            {reminder.action_label}
                         </Button>
 
                         <Button
@@ -107,7 +107,7 @@ function Todo({ todo, completeTask }: Props) {
                                 gap: 1,
                                 textTransform: 'none',
                             }}
-                            onClick={() => completeTask(todo.id)}
+                            onClick={() => completeTask(reminder.id)}
                         >
                             <CheckSquare className="w-4 h-4" />
                             {t('markDone')}
@@ -119,4 +119,4 @@ function Todo({ todo, completeTask }: Props) {
     );
 }
 
-export default Todo;
+export default Reminder;

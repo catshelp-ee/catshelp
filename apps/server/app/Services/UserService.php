@@ -5,7 +5,7 @@ namespace App\Services;
 use App\DTOs\UserDTO;
 use App\DTOs\Animal\AnimalSummaryDTO;
 use App\Models\User;
-use App\Models\Todo;
+use App\Models\Reminder;
 use Illuminate\Support\Facades\Auth;
 use App\Enums\UserRole;
 
@@ -73,20 +73,20 @@ class UserService
     }
 
     /**
-     * Get the todos of all animals in the user's foster home, grouped
+     * Get the reminders of all animals in the user's foster home, grouped
      * into today / soon / later / completed.
      */
-    public static function getUserTodos(string $id) {
+    public static function getUserReminders(string $id) {
         $user = self::resolveAccessibleUser($id);
         $animalIds = $user?->fosterHome
             ? $user->fosterHome->animals()->pluck('animals.id')
             : collect();
 
-        $todos = Todo::with('animal')
+        $reminders = Reminder::with('animal')
             ->whereIn('animal_id', $animalIds)
             ->get();
 
-        return AnimalService::groupTodos($todos);
+        return AnimalService::groupReminders($reminders);
     }
 
     public static function getCurrentUser() {

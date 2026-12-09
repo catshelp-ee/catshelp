@@ -10,6 +10,7 @@ class Treatment extends Model
 
     protected $fillable = [
         'treatment_name',
+        'product_name',
         'active',
         'confirmed',
         'confirmation_date',

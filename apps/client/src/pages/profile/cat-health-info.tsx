@@ -1,11 +1,21 @@
 import { Input } from '@components/ui/input.tsx';
 import { Textarea } from '@components/ui/textarea.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
+import moment from 'moment';
 import React from 'react';
 
 import { complexVaccineOptions, rabiesVaccineOptions, yesNoOptions } from './cat-options.ts';
 import type { CatSectionProps } from './form-fields.tsx';
 import { DateInput, Field, OptionSelect } from './form-fields.tsx';
+
+/** Vaccines are due this many years after the last one. Keep in sync with TreatmentService::INTERVALS. */
+const VACCINE_INTERVAL_YEARS = 2;
+
+/** Next vaccination date ('YYYY-MM-DD'), derived from the last one; not editable. */
+const nextVaccinationDate = (date: string | null): string => {
+    const last = moment(date, 'YYYY-MM-DD', true);
+    return date && last.isValid() ? last.add(VACCINE_INTERVAL_YEARS, 'years').format('YYYY-MM-DD') : '';
+};
 
 /** "Terviseandmed": vaccinations, sterilisation, deworming and health notes. */
 const CatHealthInfo: React.FC<CatSectionProps> = ({ selectedCat, setValue }) => {
@@ -28,7 +38,7 @@ const CatHealthInfo: React.FC<CatSectionProps> = ({ selectedCat, setValue }) => 
                     <DateInput value={selectedCat.complexVaccineDate} onChange={(value) => setValue('complexVaccineDate', value)} />
                 </Field>
                 <Field label={t('catDetails.nextComplexVaccineDate')}>
-                    <DateInput value={selectedCat.nextComplexVaccineDate} onChange={(value) => setValue('nextComplexVaccineDate', value)} />
+                    <Input type="date" value={nextVaccinationDate(selectedCat.complexVaccineDate)} disabled className="bg-gray-50" />
                 </Field>
                 <Field label={t('catDetails.rabiesVaccine')}>
                     <OptionSelect
@@ -43,7 +53,7 @@ const CatHealthInfo: React.FC<CatSectionProps> = ({ selectedCat, setValue }) => 
                     <DateInput value={selectedCat.rabiesVaccineDate} onChange={(value) => setValue('rabiesVaccineDate', value)} />
                 </Field>
                 <Field label={t('catDetails.nextRabiesVaccineDate')}>
-                    <DateInput value={selectedCat.nextRabiesVaccineDate} onChange={(value) => setValue('nextRabiesVaccineDate', value)} />
+                    <Input type="date" value={nextVaccinationDate(selectedCat.rabiesVaccineDate)} disabled className="bg-gray-50" />
                 </Field>
                 <Field label={t('catDetails.spayedOrNeutered')}>
                     <OptionSelect

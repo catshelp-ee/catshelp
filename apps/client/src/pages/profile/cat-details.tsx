@@ -9,6 +9,7 @@ import React, { useState } from 'react';
 import CatBlogPost from './cat-blog-post.tsx';
 import CatDetailsHeader from './cat-details-header.tsx';
 import CatMainInfo from './cat-main-info.tsx';
+import CatPersonalityInfo from './cat-personality-info.tsx';
 
 const CatDetails: React.FC<{
     selectedCat: AdminProfile;
@@ -45,6 +46,7 @@ const CatDetails: React.FC<{
 
                     <CatBlogPost selectedCat={selectedCat} setSelectedCat={setSelectedCat} />
                     <CatMainInfo selectedCat={selectedCat} setSelectedCat={setSelectedCat} />
+                    <CatPersonalityInfo selectedCat={selectedCat} setSelectedCat={setSelectedCat} />
 
                     <div className="sticky bottom-20 lg:bottom-6 z-10">
                         <div className="bg-white rounded-xl border border-gray-200 shadow-lg p-4">

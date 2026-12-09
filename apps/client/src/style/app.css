@@ -299,12 +299,21 @@ html {
 }
 
 /* Alerts */
+/* Pinned to the top of the viewport, so alerts stay visible while the page scrolls. */
 .alert-container {
     position: fixed;
-    width: 100%;
+    top: 0;
+    left: 0;
+    right: 0;
     padding: 10px 10px;
     z-index: 1500;
     height: fit-content;
+    /* The container spans the full width: let clicks through to the page except on the alerts. */
+    pointer-events: none;
+}
+
+.alert-container .MuiAlert-root {
+    pointer-events: auto;
 }
 
 /* Main page */

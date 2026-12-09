@@ -24,9 +24,13 @@ return new class extends Migration
             $table->text('other_notes')->nullable();
         });
 
+        // treatment_type is the kind of treatment (COMPLEX_VACCINE, RABIES_VACCINE, DEWORMING_MEDICATION);
+        // treatment_name is the product given, e.g. "Feligen CRP" or "Milbemax".
         Schema::table('treatments', function (Blueprint $table) {
-            // Vaccine / deworming product, e.g. "Feligen CRP" or "Milbemax".
-            $table->string('product_name')->nullable()->after('treatment_name');
+            $table->renameColumn('treatment_name', 'treatment_type');
+        });
+        Schema::table('treatments', function (Blueprint $table) {
+            $table->string('treatment_name')->nullable()->after('treatment_type');
         });
     }
 
@@ -51,7 +55,10 @@ return new class extends Migration
         });
 
         Schema::table('treatments', function (Blueprint $table) {
-            $table->dropColumn('product_name');
+            $table->dropColumn('treatment_name');
+        });
+        Schema::table('treatments', function (Blueprint $table) {
+            $table->renameColumn('treatment_type', 'treatment_name');
         });
     }
 };

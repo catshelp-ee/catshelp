@@ -3,7 +3,7 @@
 namespace App\DTOs\Animal;
 
 use App\Models\Animal;
-use App\Models\Treatment;
+use App\Services\TreatmentService;
 
 readonly class AnimalProfileMainInfoDTO
 {
@@ -53,10 +53,10 @@ readonly class AnimalProfileMainInfoDTO
         $animalRescue = $animal->rescues()->first();
         // Same pick as AnimalSummaryDTO, so the list and the profile show the same foster home.
         $fosterHome = $animal->fosterHomes()->with('user')->first();
-        $treatments = $animal->treatments()->get()->keyBy('treatment_name');
-        $complexVaccine = $treatments->get('COMPLEX_VACCINE');
-        $rabiesVaccine = $treatments->get('RABIES_VACCINE');
-        $deworming = $treatments->get('DEWORMING_MEDICATION');
+        $treatments = TreatmentService::byType($animal);
+        $complexVaccine = $treatments->get(TreatmentService::COMPLEX_VACCINE);
+        $rabiesVaccine = $treatments->get(TreatmentService::RABIES_VACCINE);
+        $deworming = $treatments->get(TreatmentService::DEWORMING_MEDICATION);
 
         return new self(
             name: $animal->name,
@@ -88,13 +88,13 @@ readonly class AnimalProfileMainInfoDTO
             lastOnFacebook: $animal->last_on_facebook?->format('Y-m-d'),
             lastOnWebsite: $animal->last_on_website?->format('Y-m-d'),
             otherNotes: $animal->other_notes ?? '',
-            complexVaccineName: $complexVaccine?->product_name ?? '',
+            complexVaccineName: $complexVaccine?->treatment_name ?? '',
             complexVaccineDate: self::date($complexVaccine?->visit_date),
             nextComplexVaccineDate: self::date($complexVaccine?->next_visit_date),
-            rabiesVaccineName: $rabiesVaccine?->product_name ?? '',
+            rabiesVaccineName: $rabiesVaccine?->treatment_name ?? '',
             rabiesVaccineDate: self::date($rabiesVaccine?->visit_date),
             nextRabiesVaccineDate: self::date($rabiesVaccine?->next_visit_date),
-            dewormingName: $deworming?->product_name ?? '',
+            dewormingName: $deworming?->treatment_name ?? '',
             lastDewormingDate: self::date($deworming?->visit_date),
         );
     }

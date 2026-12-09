@@ -113,49 +113,10 @@ class AnimalService
             'address' => self::text($data['mainInfo']['findLocation'] ?? null),
         ]);
 
-        self::saveTreatments($animal, $data['mainInfo']);
+        TreatmentService::saveFromProfile($animal, $data['mainInfo']);
         self::saveImages($animal, $data['images'] ?? []);
 
         return AnimalProfileDTO::fromModel($animal, self::getImages($animal));
-    }
-
-    /**
-     * Profile fields per treatment. A treatment without a next-date field gets the visit date + 1 year,
-     * as the Google Sheets sync does.
-     */
-    private const TREATMENT_FIELDS = [
-        'COMPLEX_VACCINE' => ['name' => 'complexVaccineName', 'date' => 'complexVaccineDate', 'next' => 'nextComplexVaccineDate'],
-        'RABIES_VACCINE' => ['name' => 'rabiesVaccineName', 'date' => 'rabiesVaccineDate', 'next' => 'nextRabiesVaccineDate'],
-        'DEWORMING_MEDICATION' => ['name' => 'dewormingName', 'date' => 'lastDewormingDate', 'next' => null],
-    ];
-
-    private static function saveTreatments(Animal $animal, array $mainInfo): void
-    {
-        foreach (self::TREATMENT_FIELDS as $treatmentName => $fields) {
-            $productName = self::text($mainInfo[$fields['name']] ?? null);
-            $visitDate = self::date($mainInfo[$fields['date']] ?? null);
-
-            $treatment = $animal->treatments()->firstOrNew(['treatment_name' => $treatmentName]);
-            if (!$treatment->exists && !$productName && !$visitDate && !($fields['next'] && ($mainInfo[$fields['next']] ?? null))) {
-                continue;
-            }
-
-            $visitChanged = $visitDate?->format('Y-m-d') !== $treatment->visit_date?->format('Y-m-d');
-            $treatment->product_name = $productName;
-            $treatment->visit_date = $visitDate;
-
-            if ($fields['next']) {
-                $nextDate = self::date($mainInfo[$fields['next']] ?? null);
-                $treatment->next_visit_date = $nextDate ?? $visitDate?->copy()->addYear();
-            } elseif ($visitChanged) {
-                $treatment->next_visit_date = $visitDate?->copy()->addYear();
-            }
-
-            if (!$treatment->exists) {
-                $treatment->active = true;
-            }
-            $treatment->save();
-        }
     }
 
     private static function date(?string $value): ?Carbon

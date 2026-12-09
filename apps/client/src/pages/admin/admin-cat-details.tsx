@@ -3,6 +3,7 @@ import { Button } from '@components/ui/button.tsx';
 import { useAlert } from '@context/alert-context.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
 import type { Profile } from '@interfaces/profile.ts';
+import CatBlogPost from '@pages/profile/cat-blog-post.tsx';
 import { Save } from 'lucide-react';
 import React, { useState } from 'react';
 
@@ -15,6 +16,11 @@ const AdminCatDetails: React.FC<{
     const [isSaving, setIsSaving] = useState(false);
     // Starts false: the parent remounts this per cat (key), so a newly opened cat has nothing unsaved.
     const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+
+    const handleCatChange: React.Dispatch<React.SetStateAction<Profile | null>> = (cat) => {
+        setSelectedCat(cat);
+        setHasUnsavedChanges(true);
+    };
 
     const handleSave = async () => {
         if (!hasUnsavedChanges || isSaving) {
@@ -34,6 +40,7 @@ const AdminCatDetails: React.FC<{
 
     return (
         <div className="space-y-6">
+            <CatBlogPost selectedCat={selectedCat} setSelectedCat={handleCatChange} />
             <div className="sticky bottom-20 lg:bottom-6 z-10">
                 <div className="bg-white rounded-xl border border-gray-200 shadow-lg p-4">
                     <Button onClick={handleSave} disabled={!hasUnsavedChanges || isSaving} className="w-full bg-emerald-600 hover:bg-emerald-700" size="lg">

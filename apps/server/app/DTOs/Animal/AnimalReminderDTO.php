@@ -4,7 +4,7 @@ namespace App\DTOs\Animal;
 
 use App\Models\Animal;
 
-readonly class AnimalTodoDTO
+readonly class AnimalReminderDTO
 {
     public function __construct(
         public string $label,

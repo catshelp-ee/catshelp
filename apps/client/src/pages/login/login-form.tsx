@@ -1,8 +1,8 @@
 import { useAlert } from '@context/alert-context.tsx';
 import EmailIcon from '@mui/icons-material/Email';
 import { Button, InputAdornment, TextField } from '@mui/material';
-import { GoogleLogin } from '@react-oauth/google';
-import axios from 'axios';
+import { authApi } from '@api/auth.service.ts';
+import { type CredentialResponse, GoogleLogin } from '@react-oauth/google';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -10,9 +10,9 @@ const LoginForm: React.FC = () => {
     const navigate = useNavigate();
     const { showAlert } = useAlert();
 
-    const googleAuthSuccess = async (response) => {
+    const googleAuthSuccess = async (response: CredentialResponse) => {
         try {
-            await axios.post('/api/auth/login-google', response);
+            await authApi.loginGoogle(response);
             navigate(`/dashboard`);
         } catch (_error) {
             showAlert('Error', 'Kasutajat ei leitud');
@@ -31,7 +31,7 @@ const LoginForm: React.FC = () => {
         }
 
         try {
-            await axios.post('/api/auth/login-email', { email: payload.email });
+            await authApi.loginEmail(String(payload.email));
             showAlert('Success', 'Emailile saadeti link juhistega');
         } catch (_error) {
             showAlert('Error', 'Emaili saatmine ebaõnnestus');

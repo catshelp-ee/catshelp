@@ -13,7 +13,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 
 import type { Profile } from '../src/interfaces/profile.ts';
-import { catImage, createDb, groupTodos, type MockDb, toSummary, users } from './data.ts';
+import { catImage, createDb, groupReminders, type MockDb, toSummary, users } from './data.ts';
 
 type Ctx = { params: string[]; body: unknown; db: MockDb; res: ServerResponse; origin: string };
 type Handler = (ctx: Ctx) => unknown;
@@ -113,6 +113,11 @@ const routes: [method: string, pattern: RegExp, handler: Handler][] = [
         const userId = id === 'me' || id === 'NaN' ? me.id : Number(id);
         return [...db.cats.values()].filter((c) => c.seed.fosterUserId === userId).map((c) => toSummary(db, c.seed.id));
     }],
+    ['GET', /^\/users\/([^/]+)\/reminders$/, ({ db, params: [id] }) => {
+        const me = requireAuth(db);
+        const userId = id === 'me' || id === 'NaN' ? me.id : Number(id);
+        return groupReminders([...db.cats.values()].filter((c) => c.seed.fosterUserId === userId).flatMap((c) => c.reminders));
+    }],
 
     // --- animals ---
     ['GET', /^\/animals$/, ({ db }) => {
@@ -132,7 +137,7 @@ const routes: [method: string, pattern: RegExp, handler: Handler][] = [
                 images: [],
                 mainInfo: { ...template.profile.mainInfo, name: `Uus kass ${id}`, location: data.location ?? '' },
             },
-            todos: [],
+            reminders: [],
         });
         return id;
     }],
@@ -145,17 +150,17 @@ const routes: [method: string, pattern: RegExp, handler: Handler][] = [
     }],
     ['POST', /^\/animals\/find$/, ({ db }) => [...db.cats.keys()].map((id) => toSummary(db, id))],
     ['GET', /^\/animals\/(\d+)\/profile$/, ({ db, params: [id] }) => (requireAuth(db), requireCat(db, id).profile)],
-    ['GET', /^\/animals\/(\d+)\/todos$/, ({ db, params: [id] }) => (requireAuth(db), groupTodos(requireCat(db, id).todos))],
-    ['PUT', /^\/animals\/todos\/(\d+)$/, ({ db, params: [id], body }) => {
+    ['GET', /^\/animals\/(\d+)\/reminders$/, ({ db, params: [id] }) => (requireAuth(db), groupReminders(requireCat(db, id).reminders))],
+    ['PUT', /^\/animals\/reminders\/(\d+)$/, ({ db, params: [id], body }) => {
         requireAuth(db);
         for (const cat of db.cats.values()) {
-            const t = cat.todos.find((x) => x.id === Number(id));
+            const t = cat.reminders.find((x) => x.id === Number(id));
             if (t) {
                 Object.assign(t, body);
                 return t;
             }
         }
-        throw new HttpError(404, 'Todo not found');
+        throw new HttpError(404, 'Reminder not found');
     }],
 
     // --- images ---

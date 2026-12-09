@@ -126,9 +126,9 @@ class Animal extends Model
         return $this->hasMany(File::class);
     }
 
-    public function todos()
+    public function reminders()
     {
-        return $this->hasMany(Todo::class);
+        return $this->hasMany(Reminder::class);
     }
 
     public function profileFile()

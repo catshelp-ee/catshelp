@@ -44,10 +44,10 @@ export const translations = {
         },
         allCats: { et: 'Kõik kassid', en: 'All cats', ru: 'Все кошки' },
         myCats: { et: 'Minu hoiukassid', en: 'My foster cats', ru: 'Мои кошки' },
-        nextTodos: {
-            et: 'Järgmised ülesanded',
-            en: 'Next to-dos',
-            ru: 'Следующие задачи',
+        nextReminders: {
+            et: 'Järgmised meeldetuletused',
+            en: 'Next reminders',
+            ru: 'Следующие напоминания',
         },
     },
 
@@ -60,7 +60,7 @@ export const translations = {
     },
     emailOn: { et: 'Meil sees', en: 'Email on', ru: 'Email включен' },
 
-    // Todo filters
+    // Reminder filters
     allCats: { et: 'Kõik kassid', en: 'All cats', ru: 'Все кошки' },
     importantOnly: {
         et: 'Ainult tähtsad',
@@ -71,7 +71,7 @@ export const translations = {
     soon: { et: 'Lähipäevil', en: 'Soon', ru: 'Скоро' },
     later: { et: 'Hiljem', en: 'Later', ru: 'Позже' },
 
-    // Todo actions
+    // Reminder actions
     viewGuide: {
         et: 'Vaata juhendit',
         en: 'View guide',

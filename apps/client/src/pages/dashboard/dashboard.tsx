@@ -1,8 +1,8 @@
 import { animalsApi } from '@api/animals.service.ts';
-import type { AnimalTodo, AnimalTodos } from '@interfaces/animal-todo.ts';
+import type { AnimalReminder, AnimalReminders } from '@interfaces/animal-reminder.ts';
 import { observer } from 'mobx-react-lite';
 
-import Todos from './todos.tsx';
+import Reminders from './reminders.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
 import { AnimalCard } from './animal-card.tsx';
 import { useEffect, useMemo, useState } from 'react';
@@ -19,45 +19,45 @@ const Dashboard = () => {
     const [animals, setAnimals] = useState<AnimalSummary[]>([]);
     const { showAlert } = useAlert();
 
-    const [todos, setTodos] = useState<AnimalTodos>();
+    const [reminders, setReminders] = useState<AnimalReminders>();
 
-    async function completeTask(todoId: number) {
-        if (!todos) {
+    async function completeTask(reminderId: number) {
+        if (!reminders) {
             return;
         }
 
-        await animalsApi.completeTodo(todoId);
+        await animalsApi.completeReminder(reminderId);
 
-        let found: AnimalTodo | undefined;
+        let found: AnimalReminder | undefined;
 
         const updatedGroups = {
-            today: todos.today.filter((t: AnimalTodo) => {
-                if (t.id === todoId) {
+            today: reminders.today.filter((t: AnimalReminder) => {
+                if (t.id === reminderId) {
                     found = t;
                     return false;
                 }
                 return true;
             }),
-            soon: todos.soon.filter((t: AnimalTodo) => {
-                if (t.id === todoId) {
+            soon: reminders.soon.filter((t: AnimalReminder) => {
+                if (t.id === reminderId) {
                     found = t;
                     return false;
                 }
                 return true;
             }),
-            later: todos.later.filter((t: AnimalTodo) => {
-                if (t.id === todoId) {
+            later: reminders.later.filter((t: AnimalReminder) => {
+                if (t.id === reminderId) {
                     found = t;
                     return false;
                 }
                 return true;
             }),
-            completed: todos.completed,
+            completed: reminders.completed,
         };
 
         if (found) {
             updatedGroups.completed = [
-                ...todos.completed,
+                ...reminders.completed,
                 {
                     ...found,
                     completed_date: new Date().toISOString(),
@@ -65,7 +65,7 @@ const Dashboard = () => {
             ];
         }
 
-        setTodos(updatedGroups);
+        setReminders(updatedGroups);
     }
 
     useEffect(() => {
@@ -91,32 +91,32 @@ const Dashboard = () => {
             return;
         }
 
-        const getTodos = async () => {
+        const getReminders = async () => {
             try {
-                setTodos(await usersApi.getUserTodos(user.id));
+                setReminders(await usersApi.getUserReminders(user.id));
             } catch (e) {
                 console.error(e);
             }
         };
 
-        getTodos();
+        getReminders();
     }, [user]);
 
-    const filteredTodos = useMemo<AnimalTodos | undefined>(() => {
-        if (!todos || selectedCatFilter === 'all') {
-            return todos;
+    const filteredReminders = useMemo<AnimalReminders | undefined>(() => {
+        if (!reminders || selectedCatFilter === 'all') {
+            return reminders;
         }
 
         const animalId = Number(selectedCatFilter);
-        const byAnimal = (todo: AnimalTodo) => todo.animal_id === animalId;
+        const byAnimal = (reminder: AnimalReminder) => reminder.animal_id === animalId;
 
         return {
-            today: todos.today.filter(byAnimal),
-            soon: todos.soon.filter(byAnimal),
-            later: todos.later.filter(byAnimal),
-            completed: todos.completed.filter(byAnimal),
+            today: reminders.today.filter(byAnimal),
+            soon: reminders.soon.filter(byAnimal),
+            later: reminders.later.filter(byAnimal),
+            completed: reminders.completed.filter(byAnimal),
         };
-    }, [todos, selectedCatFilter]);
+    }, [reminders, selectedCatFilter]);
 
     return (
         <div className="space-y-6 sm:space-y-8">
@@ -140,11 +140,11 @@ const Dashboard = () => {
                 </div>
             </section>
 
-            {/* Next to-dos */}
+            {/* Next reminders */}
             <section>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
                     <h2 className="text-xl font-semibold text-gray-900">
-                        {t('dashboard.nextTodos')}
+                        {t('dashboard.nextReminders')}
                     </h2>
 
                     {/* Filters */}
@@ -167,7 +167,7 @@ const Dashboard = () => {
                     </div>
                 </div>
 
-                {filteredTodos && <Todos completeTask={completeTask} todos={filteredTodos} />}
+                {filteredReminders && <Reminders completeTask={completeTask} reminders={filteredReminders} />}
             </section>
         </div>
     );

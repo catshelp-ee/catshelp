@@ -16,13 +16,13 @@ Route::prefix('')->group(function () {
         Route::get('/users', [UserController::class, 'index']);
         Route::get('/users/{id}', [UserController::class, 'show']);
         Route::get('/users/{id}/animals', [UserController::class, 'getUserAnimals']);
-        Route::get('/users/{id}/todos', [UserController::class, 'getUserTodos']);
+        Route::get('/users/{id}/reminders', [UserController::class, 'getUserReminders']);
 
         Route::get('/animals', [AnimalController::class, 'index']);
         Route::get('/animals/{id}/profile', [AnimalController::class, 'show']);
         Route::get('/animals/{id}/profile-image', [AnimalController::class, 'profileImage']);
-        Route::get('/animals/{id}/todos', [AnimalController::class, 'todos']);
-        Route::put('/animals/todos/{id}', [AnimalController::class, 'updateTodo']);
+        Route::get('/animals/{id}/reminders', [AnimalController::class, 'reminders']);
+        Route::put('/animals/reminders/{id}', [AnimalController::class, 'updateReminder']);
         Route::put('/animals', [AnimalController::class, 'update']);
     });
 });

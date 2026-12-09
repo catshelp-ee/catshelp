@@ -2,8 +2,8 @@ import { useAlert } from '@context/alert-context.tsx';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import { Autocomplete, Button, ImageList, ImageListItem, TextField } from '@mui/material';
 import { styled } from '@mui/material/styles';
-import { resizeImages, uploadImages } from '@utils/image-utils.ts';
-import axios from 'axios';
+import { animalsApi, type CreateAnimalPayload } from '@api/animals.service.ts';
+import { uploadImages } from '@utils/image-utils.ts';
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -41,25 +41,19 @@ const AddCatForm = () => {
         checkUserRights();
     }, []);
 
-    const submitNewCatProfile = async (data, pictures: File[]) => {
-        const newAnimalId: number = (
-            await axios.post('/api/animals', data, {
-                withCredentials: true,
-            })
-        ).data;
-
-        const resizedImages = await resizeImages(pictures);
-        uploadImages(resizedImages, newAnimalId);
+    const submitNewCatProfile = async (data: CreateAnimalPayload, pictures: File[]) => {
+        const newAnimalId = await animalsApi.createAnimal(data);
+        await uploadImages(pictures, newAnimalId);
     };
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const formData = new FormData(e.target as HTMLFormElement);
 
-        const data = {
-            notes: formData.get('notes'),
-            location: formData.get('location'),
-            state: formData.get('state'),
+        const data: CreateAnimalPayload = {
+            notes: String(formData.get('notes') ?? ''),
+            location: String(formData.get('location') ?? ''),
+            state: String(formData.get('state') ?? ''),
         };
 
         try {

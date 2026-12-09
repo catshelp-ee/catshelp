@@ -1,70 +1,70 @@
 import { useTranslation } from '@hooks/use-translation.tsx';
-import type { AnimalTodos } from '@interfaces/animal-todo.ts';
+import type { AnimalReminders } from '@interfaces/animal-reminder.ts';
 
-import Todo from './todo.tsx';
+import Reminder from './reminder.tsx';
 
 interface props {
-    todos: AnimalTodos;
-    completeTask: (todoId: number) => void;
+    reminders: AnimalReminders;
+    completeTask: (reminderId: number) => void;
 }
 
-function Todos({ todos, completeTask }: props) {
+function Reminders({ reminders, completeTask }: props) {
     const { t } = useTranslation();
 
     return (
         <div>
             <div className="space-y-6">
-                {todos.today.length > 0 && (
+                {reminders.today.length > 0 && (
                     <div className="space-y-3">
                         <h3 className="font-medium text-gray-700 flex items-center gap-2">
                             <span className="w-2 h-2 bg-red-500 rounded-full"></span>
                             {t('today')}
                         </h3>
                         <div className="space-y-2">
-                            {todos.today.map((todo) => (
-                                <Todo key={todo.id} completeTask={completeTask} todo={todo} />
+                            {reminders.today.map((reminder) => (
+                                <Reminder key={reminder.id} completeTask={completeTask} reminder={reminder} />
                             ))}
                         </div>
                     </div>
                 )}
 
-                {todos.soon.length > 0 && (
+                {reminders.soon.length > 0 && (
                     <div className="space-y-3">
                         <h3 className="font-medium text-gray-700 flex items-center gap-2">
                             <span className="w-2 h-2 bg-amber-500 rounded-full"></span>
                             {t('soon')}
                         </h3>
                         <div className="space-y-2">
-                            {todos.soon.map((todo) => (
-                                <Todo key={todo.id} completeTask={completeTask} todo={todo} />
+                            {reminders.soon.map((reminder) => (
+                                <Reminder key={reminder.id} completeTask={completeTask} reminder={reminder} />
                             ))}
                         </div>
                     </div>
                 )}
 
-                {todos.later.length > 0 && (
+                {reminders.later.length > 0 && (
                     <div className="space-y-3">
                         <h3 className="font-medium text-gray-700 flex items-center gap-2">
                             <span className="w-2 h-2 bg-gray-400 rounded-full"></span>
                             {t('later')}
                         </h3>
                         <div className="space-y-2">
-                            {todos.later.map((todo) => (
-                                <Todo key={todo.id} completeTask={completeTask} todo={todo} />
+                            {reminders.later.map((reminder) => (
+                                <Reminder key={reminder.id} completeTask={completeTask} reminder={reminder} />
                             ))}
                         </div>
                     </div>
                 )}
             </div>
-            {todos.completed.length > 0 && (
+            {reminders.completed.length > 0 && (
                 <section>
                     <h3 className="font-medium text-gray-700 flex items-center gap-2 mb-3">
                         <span className="w-2 h-2 bg-emerald-500 rounded-full"></span>
                         {t('done')}
                     </h3>
                     <div className="space-y-2">
-                        {todos.completed.map((todo) => (
-                            <Todo key={todo.id} completeTask={completeTask} todo={todo} />
+                        {reminders.completed.map((reminder) => (
+                            <Reminder key={reminder.id} completeTask={completeTask} reminder={reminder} />
                         ))}
                     </div>
                 </section>
@@ -73,4 +73,4 @@ function Todos({ todos, completeTask }: props) {
     );
 }
 
-export default Todos;
+export default Reminders;

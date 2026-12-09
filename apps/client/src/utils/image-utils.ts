@@ -1,4 +1,4 @@
-import axios from 'axios';
+import { imagesApi } from '@api/images.service.ts';
 import { v4 as uuidv4 } from 'uuid';
 
 const createImageCanvas = (img: HTMLImageElement, width: number, height: number): HTMLCanvasElement => {
@@ -69,20 +69,8 @@ export const resizeImages = (images: File[]): Promise<File[]> => {
 
 export const uploadImages = async (files: File[], animalId: number) => {
     const resizedImages = await resizeImages(files);
-    const formData = new FormData();
-
-    // Append each file to the FormData object
-    resizedImages.forEach((file: File) => {
-        formData.append('files', file);
-    });
-    formData.append('animalId', animalId);
     try {
-        return axios.post('/api/images', formData, {
-            headers: {
-                'Content-Type': 'multipart/form-data',
-            },
-            withCredentials: true,
-        });
+        return await imagesApi.upload(resizedImages, animalId);
     } catch (error) {
         console.error('Error uploading files:', error);
     }

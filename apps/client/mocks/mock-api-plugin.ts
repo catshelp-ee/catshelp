@@ -135,7 +135,7 @@ const routes: [method: string, pattern: RegExp, handler: Handler][] = [
                 ...structuredClone(template.profile),
                 animalId: id,
                 images: [],
-                mainInfo: { ...template.profile.mainInfo, name: `Uus kass ${id}`, location: data.location ?? '' },
+                mainInfo: { ...template.profile.mainInfo, name: `Uus kass ${id}`, findLocation: data.location ?? '' },
             },
             reminders: [],
         });

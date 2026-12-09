@@ -1,3 +1,9 @@
+import type { AdminProfile, PersonalityFlag, PersonalityOption } from './admin-profile.ts';
+
+/**
+ * The cat profile as the API sends and receives it (nested).
+ * The UI works with the flat AdminProfile; the parts below are derived from it so the two stay in sync.
+ */
 export interface Profile {
     animalId: number;
     images: ImageDto[];
@@ -13,62 +19,10 @@ export interface ImageDto {
     type: string;
 }
 
-interface MainInfoDto {
-    name: string;
-    rankNr: string;
-    birthDate: Date | null;
-    rescueDate: Date | null;
-    gender: string;
-    coatColor: string;
-    coatLength: string;
-    location: string;
-    microchip: string;
-    fosterStayDuration: string;
-    chronicConditions: string;
-    description: string;
-    rescueStory: string;
-    status: string;
-    chipRegisteredWithUs: boolean;
-    specialRequirementsForNewFamily: string;
-    additionalNotes: string;
-    spayedOrNeutered: string;
-}
+type TopLevelKey = 'animalId' | 'images' | 'listingTitle' | 'listingDescription';
+type PersonalityKey = PersonalityFlag | PersonalityOption;
 
-export interface PersonalityInfoDto {
-    bold: boolean;
-    shy: boolean;
-    active: boolean;
-    veryActive: boolean;
-    calm: boolean;
-    friendly: boolean;
-    grumpy: boolean;
-    vocal: boolean;
-    dislikesTouching: boolean;
-    sociable: boolean;
-    aloof: boolean;
-    goodAppetite: boolean;
-    curious: boolean;
-    playful: boolean;
-    stressed: boolean;
-    sensitive: boolean;
-    peaceful: boolean;
-    selfish: boolean;
-    hisses: boolean;
-    beingOnLap: boolean;
-    sleepsCuddling: boolean;
-    likesPetting: boolean;
-    likesAttention: boolean;
-    likesPlayingWithPeople: boolean;
-    likesPlayingAlone: boolean;
-    usesLitterbox: boolean;
-    usesScratchingpost: boolean;
-    selectiveWithFood: boolean;
-    adaptable: boolean;
-    scratchesFurniture: boolean;
-    trusting: boolean;
-    description: string;
-    attitudeTowardsCats: string;
-    attitudeTowardsDogs: string;
-    attitudeTowardsChildren: string;
-    suitabilityForIndoorOrOutdoor: string;
-}
+export type MainInfoDto = Omit<AdminProfile, TopLevelKey | PersonalityKey>;
+
+/** `description` here is unused by the API (always ''); the cat's description lives in mainInfo. */
+export type PersonalityInfoDto = Pick<AdminProfile, PersonalityKey> & { description: string };

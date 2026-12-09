@@ -16,10 +16,10 @@ export const catImage = (color: string, label: string) =>
     'data:image/svg+xml;utf8,' +
     encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">` +
-            `<rect width="400" height="400" fill="${color}"/>` +
-            `<text x="200" y="230" font-size="160" text-anchor="middle">🐱</text>` +
-            `<text x="200" y="340" font-size="36" text-anchor="middle" fill="#fff" font-family="sans-serif">${label}</text>` +
-            `</svg>`,
+        `<rect width="400" height="400" fill="${color}"/>` +
+        `<text x="200" y="230" font-size="160" text-anchor="middle">🐱</text>` +
+        `<text x="200" y="340" font-size="36" text-anchor="middle" fill="#fff" font-family="sans-serif">${label}</text>` +
+        `</svg>`,
     );
 
 export const users: User[] = [
@@ -132,9 +132,9 @@ export const createDb = (currentUserId: number): MockDb => {
                 rescueDate: new Date(daysFromNow(-60)),
                 // Profile DTO returns raw DB values (uppercase Estonian), unlike the summary DTO.
                 gender: { Male: 'ISANE', Female: 'EMANE', Unknown: '' }[cat.gender],
-                coatColor: 'TRIIBULINE',
-                coatLength: 'LÜHIKE',
-                location: cat.location,
+                coatColor: 'TRIIBIK',
+                coatLength: 'LÜHIKARVALINE',
+                findLocation: cat.location,
                 microchip: `9900000000${cat.id}`,
                 fosterStayDuration: '2 kuud',
                 chronicConditions: cat.medicalOngoing ? 'Silmapõletik' : '',
@@ -145,6 +145,25 @@ export const createDb = (currentUserId: number): MockDb => {
                 specialRequirementsForNewFamily: '',
                 additionalNotes: '',
                 spayedOrNeutered: cat.sterilised ? 'JAH' : 'EI',
+                locationType: 'HOIUKODU',
+                town: cat.location,
+                fosterHomeName: users.find((u) => u.id === cat.fosterUserId)?.fullName ?? '',
+                careStatus: cat.medicalOngoing ? 'RAVI_POOLELI' : 'HOIUKODUS',
+                imageLink: '',
+                catRoomArrivalDate: null,
+                adoptionDate: null,
+                findLocationDetails: '',
+                lastOnFacebook: dateOnly(-14),
+                lastOnWebsite: null,
+                otherNotes: '',
+                complexVaccineName: 'Feligen CRP',
+                complexVaccineDate: dateOnly(-300),
+                nextComplexVaccineDate: dateOnly(65),
+                rabiesVaccineName: '',
+                rabiesVaccineDate: null,
+                nextRabiesVaccineDate: null,
+                dewormingName: 'Milbemax',
+                lastDewormingDate: dateOnly(-80),
             },
             personalityInfo: { ...emptyPersonality(), friendly: true, curious: true, playful: cat.id % 2 === 0 },
         };
@@ -178,7 +197,8 @@ export const toSummary = (db: MockDb, id: number): AnimalSummary => {
         rescueNumber: profile.mainInfo.rankNr,
         birthDate: cat.birthDate,
         fosterHome: foster?.fullName ?? '',
-        location: profile.mainInfo.location,
+        // The real summary uses the foster home's location, not the profile's find location.
+        location: cat.location,
         gender: cat.gender,
         sterilised: cat.sterilised,
         medicalOngoing: cat.medicalOngoing,

@@ -6,7 +6,6 @@ use App\Console\TransactionalCommand;
 use App\Models\Animal;
 use App\Models\AnimalCharacteristic;
 use App\Models\AnimalRescue;
-use App\Models\FosterHome;
 use App\Models\Treatment;
 use App\Models\User;
 use Carbon\Carbon;
@@ -194,9 +193,8 @@ class SyncAnimalsFromSheets extends TransactionalCommand
 
         $fosterHomeName = $row['HOIUKODU_NIMI'] ?? '';
         if ($fosterHomeName) {
-            $user       = User::firstOrCreate(['full_name' => $fosterHomeName]);
-            $fosterHome = FosterHome::firstOrCreate(['user_id' => $user->id]);
-            $animal->fosterHomes()->syncWithoutDetaching([$fosterHome->id]);
+            $user = User::firstOrCreate(['full_name' => $fosterHomeName]);
+            $animal->users()->syncWithoutDetaching([$user->id]);
         }
 
         foreach (self::TREATMENT_COLUMNS as $treatmentName => $column) {
@@ -228,7 +226,7 @@ class SyncAnimalsFromSheets extends TransactionalCommand
             // Legacy rows still reference the animal (FK is ON DELETE RESTRICT) until animal_characteristics is dropped.
             AnimalCharacteristic::where('animal_id', $animal->id)->delete();
             Treatment::where('animal_id', $animal->id)->delete();
-            $animal->fosterHomes()->detach();
+            $animal->users()->detach();
             $animal->delete();
         }
 

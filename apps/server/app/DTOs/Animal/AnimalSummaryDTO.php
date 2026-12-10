@@ -30,7 +30,7 @@ readonly class AnimalSummaryDTO
         $profileFile = $animal->files->firstWhere('type', 'profile');
         $imageData = $profileFile ? "/api/animals/{$animal->id}/profile-image" : '';
 
-        $fosterHome = $animal->fosterHomes->first();
+        $fosterUser = $animal->users->first();
 
         return new self(
             id: $animal->id,
@@ -39,8 +39,8 @@ readonly class AnimalSummaryDTO
             status: $animal->status,
             rescueNumber: $animal->rescues->first()?->rank_nr,
             birthDate: $animal->birthday?->format('Y-m-d'),
-            fosterHome: $fosterHome?->user?->full_name,
-            location: $fosterHome?->location,
+            fosterHome: $fosterUser?->full_name,
+            location: $fosterUser?->location,
             gender: $animal->gender,
             coatColor: $animal->coat_color,
             sterilised: $animal->spayed_neutered === 'JAH',

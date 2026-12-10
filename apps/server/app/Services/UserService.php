@@ -64,7 +64,7 @@ class UserService
             return [];
         }
 
-        $animals = $user->fosterHome ? $user->fosterHome->animals : [];
+        $animals = $user->animals;
         $dtos = [];
         foreach ($animals as $animal) {
             $dtos[] = AnimalSummaryDTO::fromModel($animal);
@@ -78,8 +78,8 @@ class UserService
      */
     public static function getUserReminders(string $id) {
         $user = self::resolveAccessibleUser($id);
-        $animalIds = $user?->fosterHome
-            ? $user->fosterHome->animals()->pluck('animals.id')
+        $animalIds = $user
+            ? $user->animals()->pluck('animals.id')
             : collect();
 
         $reminders = Reminder::with('animal')

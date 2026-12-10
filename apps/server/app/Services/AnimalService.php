@@ -19,7 +19,7 @@ class AnimalService
 {
     public static function getProfiles()
     {
-        $animals = Animal::with(['files', 'rescues', 'fosterHomes.user', 'treatments', 'reminders'])->get();
+        $animals = Animal::with(['files', 'rescues', 'users', 'treatments', 'reminders'])->get();
         $dtos = [];
         foreach ($animals as $animal) {
             $dtos[] = AnimalSummaryDTO::fromModel($animal);

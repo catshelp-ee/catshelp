@@ -110,10 +110,10 @@ class Animal extends Model
         return $this->hasMany(AnimalRescue::class);
     }
 
-    public function fosterHomes()
+    public function users()
     {
-        return $this->belongsToMany(FosterHome::class, 'animals_to_foster_homes')
-            ->withPivot('foster_home_end_date');
+        return $this->belongsToMany(User::class, 'animals_to_users')
+            ->withPivot('start_date', 'end_date');
     }
 
     public function characteristics()

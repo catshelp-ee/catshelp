@@ -1,51 +1,52 @@
-# How to run
+# Setup 
+### Backend/Server (For windows)
 1. Download Laravel Herd for easy php development
 https://herd.laravel.com/windows
 2. In Laravel Herd general tab add catshelp/apps folder under Herd paths (Herd should automatically deploy the app)
-3. Run ```npm install``` in the root folder to install node dependencies
-4. Add environment files
-    Create the .env file in root folder based on the example
-    Create the .env file in apps/server folder based on the example
-    Add credentials.json to root folder
-5. You need to manually create the DB at the moment. (Use download and use mariaDb)
-6. Run ```composer update``` install in app\server folder
-7. Build the app to before running migrations: ```npm run build```
-8. To run the frontend execute ```npm run client```
+3. Run ```composer install``` or ```composer update``` in apps\server folder
+4. Download mariadb
+5. Create the database in mariadb
+6. Add environment files (Not needed if done in other step)
+    - Create the .env file in root folder based on the example
+    - Create the .env file in apps/server folder based on the example
+    - Add credentials.json to root folder
+7. Run migrations
+    - ```php artisan migrate:install``` --- Creates a migration table in the db
+    - ```php artisan migrate``` --- Runs database migrations
 
-# Developing FE with mocks
-Run ```npm run client:mock```
 
-# Reccomended VS code extensions
-Git Graph
-PHP Debug
-Laravel - To use laravel extensions command palette features properly add apps/server folder to the workspace. File -> Add Folder to Workspace
-PHP Intelephense
+### Frontend/Client
+1. Download node
+2. Run ```npm install``` in the root folder to install node dependencies
+3. Add environment files (Not needed if done in other step)
+    - Create the .env file in root folder based on the example
+    - Create the .env file in apps/server folder based on the example
+    - Add credentials.json to root folder
+4. To launch run in root folder
+    - ```npm run client``` --- Developing with server
+    - ```npm run client:mock``` --- Developing with mocked server
 
-# Migrating from Node server
-1. Comment out all code in public function up(): void for every migration
-2. Remove migration table from database
-3. Move images from \images folder to apps\server\storage\app\private\images then delete images folder
-4. Remove \files folder
-
-# Deploying in zone
-Run script deploy.sh {path to folder in htdocs ex ../htdocs/liides}
 
 # Migrations
-For creating a migration table in db
-```php artisan migrate:install```
-Run migrations
-```php artisan migrate```
 Creating a migration script:
 ```php artisan make:migration script-name```
 
+# Running cron jobs
+php artisan tokens:prune-revoked
 
-# Debugging
+# Reccomended VS code extensions
+- Git Graph
+- PHP Debug
+- Laravel - To use laravel extensions command palette features properly add apps/server folder to the workspace. File -> Add Folder to Workspace
+- PHP Intelephense
+
+# Debugging backend
 See how to turn on xdebug in php:
 https://herd.laravel.com/docs/windows/debugging/xdebug
 
-Download the Xdebug helper by Jetbrains extension for your browser
-Create a launch json in vscode
-Run with F5
+- Download the Xdebug helper by Jetbrains extension for your browser
+- Create a launch.json in vscode
+- Run with F5
 
-# Running cron jobs
-php artisan tokens:prune-revoked
+# Deploying in zone
+Run script: ```deploy.sh {path to folder in htdocs ex ../htdocs/liides}```

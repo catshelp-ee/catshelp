@@ -7,6 +7,7 @@ import { Save } from 'lucide-react';
 import React, { useState } from 'react';
 
 import CatBlogPost from './cat-blog-post.tsx';
+import CatDetailsHeader from './cat-details-header.tsx';
 
 const CatDetails: React.FC<{
     selectedCat: AdminProfile;
@@ -39,6 +40,8 @@ const CatDetails: React.FC<{
             {' '}
             {Object.keys(selectedCat || {}).length > 0 && (
                 <div className="space-y-6">
+                    <CatDetailsHeader selectedCat={selectedCat} />
+
                     <CatBlogPost selectedCat={selectedCat} setSelectedCat={setSelectedCat} />
 
                     <div className="sticky bottom-20 lg:bottom-6 z-10">

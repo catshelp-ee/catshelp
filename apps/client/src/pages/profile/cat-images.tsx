@@ -102,8 +102,8 @@ const CatImages: React.FC<{
                 </div>
             )}
 
-            {/* Upload area */}
-            <div
+            {/* Upload area: the whole box is the file input label, so clicking anywhere opens the picker */}
+            <label
                 onDragOver={(e) => {
                     e.preventDefault();
                     setIsDragging(true);
@@ -114,31 +114,29 @@ const CatImages: React.FC<{
                     setIsDragging(false);
                     handleFiles(Array.from(e.dataTransfer.files));
                 }}
-                className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors cursor-pointer ${
+                className={`block border-2 border-dashed rounded-lg p-8 text-center transition-colors cursor-pointer ${
                     isDragging ? 'border-emerald-400 bg-emerald-50' : 'border-gray-300 hover:border-gray-400'
                 }`}
             >
                 <Upload className="w-10 h-10 mx-auto mb-3 text-gray-400" />
                 <div className="text-sm text-gray-600 mb-1">
                     {t('photoGallery.dragDrop')}{' '}
-                    <label className="text-emerald-600 hover:text-emerald-700 cursor-pointer font-medium">
-                        {t('photoGallery.browse')}
-                        <input
-                            type="file"
-                            multiple
-                            accept="image/*"
-                            className="hidden"
-                            onChange={(e) => {
-                                if (e.target.files) {
-                                    handleFiles(Array.from(e.target.files));
-                                }
-                                e.target.value = '';
-                            }}
-                        />
-                    </label>
+                    <span className="text-emerald-600 hover:text-emerald-700 font-medium">{t('photoGallery.browse')}</span>
+                    <input
+                        type="file"
+                        multiple
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                            if (e.target.files) {
+                                handleFiles(Array.from(e.target.files));
+                            }
+                            e.target.value = '';
+                        }}
+                    />
                 </div>
                 <p className="text-xs text-gray-500">{t('photoGallery.maxFiles', 10)}</p>
-            </div>
+            </label>
         </div>
     );
 };

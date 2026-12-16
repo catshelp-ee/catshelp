@@ -1,6 +1,6 @@
 import { useTranslation } from '@hooks/use-translation.tsx';
 import type { AdminProfile } from '@interfaces/admin-profile.ts';
-import { getCategoryKey } from '@utils/profile-utils.ts';
+import { formatOptionValue, getCategoryKey } from '@utils/profile-utils.ts';
 import React from 'react';
 
 import { careStatusOptions } from './care-status.ts';
@@ -47,7 +47,7 @@ const CatDetailsHeader: React.FC<{ selectedCat: AdminProfile }> = ({ selectedCat
                                 >
                                     {careStatusOptions.includes(selectedCat.status)
                                         ? t(`catDetails.careStatusOptions.${selectedCat.status}`)
-                                        : selectedCat.status}
+                                        : formatOptionValue(selectedCat.status)}
                                 </span>
                             )}
                         </div>

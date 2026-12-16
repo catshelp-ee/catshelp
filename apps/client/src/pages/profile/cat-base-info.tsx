@@ -52,11 +52,11 @@ const CatBaseInfo: React.FC<CatSectionProps> = ({ selectedCat, setValue }) => {
                 </Field>
                 <Field label={t('catDetails.careStatus')}>
                     <OptionSelect
-                        value={selectedCat.careStatus}
+                        value={selectedCat.status}
                         options={careStatusOptions}
                         labelPrefix="catDetails.careStatusOptions"
                         allowEmpty
-                        onChange={(value) => setValue('careStatus', value)}
+                        onChange={(value) => setValue('status', value)}
                     />
                 </Field>
 

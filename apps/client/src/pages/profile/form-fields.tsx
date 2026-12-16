@@ -5,7 +5,8 @@ import type { AdminProfile } from '@interfaces/admin-profile.ts';
 import { formatDate } from '@utils/date-utils.ts';
 import React from 'react';
 
-import { NONE } from './cat-options.ts';
+/** Radix Select can't use '' as an item value, so "no value" gets its own sentinel. */
+const NONE = '__none__';
 
 /** Props for a form section that edits fields of the cat. */
 export interface CatSectionProps {

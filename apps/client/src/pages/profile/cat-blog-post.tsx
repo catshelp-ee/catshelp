@@ -4,20 +4,21 @@ import { Label } from '@components/ui/label.tsx';
 import { Textarea } from '@components/ui/textarea.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
 import type { AdminProfile } from '@interfaces/admin-profile.ts';
-import React from 'react';
+import React, { useRef } from 'react';
 
 const CatBlogPost: React.FC<{
     selectedCat: AdminProfile;
     setSelectedCat: React.Dispatch<React.SetStateAction<AdminProfile | null>>;
 }> = ({ selectedCat, setSelectedCat }) => {
     const { t } = useTranslation();
+    const descriptionRef = useRef<HTMLTextAreaElement>(null);
     const setValue = <K extends keyof AdminProfile>(key: K, value: AdminProfile[K]) => {
         setSelectedCat({ ...selectedCat, [key]: value });
     };
 
     // Insert emoji at cursor position
     const insertEmoji = (emoji: string) => {
-        const textarea = document.getElementById('listingDescription') as HTMLTextAreaElement;
+        const textarea = descriptionRef.current;
         if (!textarea) {
             return;
         }
@@ -53,6 +54,7 @@ const CatBlogPost: React.FC<{
                     <Label htmlFor="listingDescription">{t('catDetails.listingDescription')}</Label>
                     <Textarea
                         id="listingDescription"
+                        ref={descriptionRef}
                         value={selectedCat.listingDescription || ''}
                         onChange={(e) => {
                             setValue('listingDescription', e.target.value);

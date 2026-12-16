@@ -1,9 +1,18 @@
 import { StatusBadge } from '@components/StatusBadge.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
 import type { AdminProfile } from '@interfaces/admin-profile.ts';
+import { getCategoryKey } from '@utils/profile-utils.ts';
 import React from 'react';
 
-import { careStatusOptions, careStatusStyle, getCategoryKey } from './cat-options.ts';
+import { careStatusOptions } from './care-status.ts';
+
+const careStatusStyle: Record<string, string> = {
+    HOIUKODUS: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    KLIINIKUS: 'bg-red-50 text-red-700 border-red-200',
+    PROOVIKODUS: 'bg-blue-50 text-blue-700 border-blue-200',
+    PÄRISKODUS: 'bg-purple-50 text-purple-700 border-purple-200',
+    RAVI_POOLELI: 'bg-amber-50 text-amber-800 border-amber-200',
+};
 
 const CatDetailsHeader: React.FC<{ selectedCat: AdminProfile }> = ({ selectedCat }) => {
     const { t } = useTranslation();

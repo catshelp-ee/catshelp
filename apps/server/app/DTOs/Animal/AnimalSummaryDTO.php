@@ -29,7 +29,8 @@ readonly class AnimalSummaryDTO
     public static function fromModel(Animal $animal): self
     {
         $profileFile = $animal->files->firstWhere('type', 'profile');
-        $imageData = $profileFile ? "/api/animals/{$animal->id}/profile-image" : '';
+        // The file id in the URL changes with the profile picture, so the browser's cached copy (see AnimalController::profileImage) is not reused.
+        $imageData = $profileFile ? "/api/animals/{$animal->id}/profile-image?v={$profileFile->id}" : '';
 
         $fosterHome = $animal->fosterHomes->first();
 

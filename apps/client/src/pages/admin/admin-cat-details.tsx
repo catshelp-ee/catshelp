@@ -27,6 +27,7 @@ const AdminCatDetails: React.FC<{
                 <CatDetails
                     selectedCat={selectedCat}
                     setSelectedCat={handleCatChange}
+                    isAdmin
                     hasUnsavedChanges={hasUnsavedChanges}
                     onSaved={handleSaved}
                 />

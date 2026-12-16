@@ -58,6 +58,7 @@ const CatProfile: React.FC = () => {
                         <CatDetails
                             selectedCat={selectedCat}
                             setSelectedCat={handleCatChange}
+                            isAdmin={false}
                             hasUnsavedChanges={hasUnsavedChanges}
                             onSaved={handleCatLoaded}
                         />

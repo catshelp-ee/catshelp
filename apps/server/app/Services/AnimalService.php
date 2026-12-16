@@ -110,7 +110,7 @@ class AnimalService
         $animal->rescues()->first()?->update([
             'location_notes' => $data['mainInfo']['rescueStory'] ?? null,
             'rescue_date' => self::date($data['mainInfo']['rescueDate'] ?? null),
-            'address' => self::text($data['mainInfo']['findLocation'] ?? null),
+            'address' => self::text($data['mainInfo']['location'] ?? null),
         ]);
 
         TreatmentService::saveFromProfile($animal, $data['mainInfo']);

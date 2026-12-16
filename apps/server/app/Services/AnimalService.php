@@ -84,7 +84,6 @@ class AnimalService
         $animal->gender = Animal::normalizeOption($data['mainInfo']['gender'] ?? null);
         $animal->spayed_neutered = Animal::normalizeOption($data['mainInfo']['spayedOrNeutered'] ?? null);
         $animal->location_type = Animal::normalizeOption($data['mainInfo']['locationType'] ?? null);
-        $animal->care_status = Animal::normalizeOption($data['mainInfo']['careStatus'] ?? null);
         $animal->town = self::text($data['mainInfo']['town'] ?? null);
         $animal->image_link = self::text($data['mainInfo']['imageLink'] ?? null);
         $animal->cat_room_arrival_date = self::date($data['mainInfo']['catRoomArrivalDate'] ?? null);

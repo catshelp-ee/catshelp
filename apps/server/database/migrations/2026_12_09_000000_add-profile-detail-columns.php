@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::table('animals', function (Blueprint $table) {
             $table->string('location_type')->nullable();
             $table->string('town')->nullable();
-            $table->string('care_status')->nullable();
             $table->text('image_link')->nullable();
             $table->date('cat_room_arrival_date')->nullable();
             $table->date('adoption_date')->nullable();
@@ -43,7 +42,6 @@ return new class extends Migration
             $table->dropColumn([
                 'location_type',
                 'town',
-                'care_status',
                 'image_link',
                 'cat_room_arrival_date',
                 'adoption_date',

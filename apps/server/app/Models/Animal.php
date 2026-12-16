@@ -79,7 +79,6 @@ class Animal extends Model
         'suitability_for_indoor_or_outdoor',
         'location_type',
         'town',
-        'care_status',
         'image_link',
         'cat_room_arrival_date',
         'adoption_date',

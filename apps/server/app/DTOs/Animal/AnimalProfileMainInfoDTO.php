@@ -30,7 +30,6 @@ readonly class AnimalProfileMainInfoDTO
         public string $town,
         /** Read-only: name of the current foster home's user. */
         public string $fosterHomeName,
-        public string $careStatus,
         public string $imageLink,
         public ?string $catRoomArrivalDate,
         public ?string $adoptionDate,
@@ -80,7 +79,6 @@ readonly class AnimalProfileMainInfoDTO
             locationType: $animal->location_type ?? '',
             town: $animal->town ?? '',
             fosterHomeName: $fosterHome?->user?->full_name ?? '',
-            careStatus: $animal->care_status ?? '',
             imageLink: $animal->image_link ?? '',
             catRoomArrivalDate: $animal->cat_room_arrival_date?->format('Y-m-d'),
             adoptionDate: $animal->adoption_date?->format('Y-m-d'),

@@ -27,6 +27,7 @@ const AdminCatDetails: React.FC<{
                 <CatDetails
                     selectedCat={selectedCat}
                     setSelectedCat={setSelectedCat}
+                    isAdmin
                     isDirty={isProfileDirty(selectedCat, savedCat)}
                     onSaved={handleSaved}
                 />

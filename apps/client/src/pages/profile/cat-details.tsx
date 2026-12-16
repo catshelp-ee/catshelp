@@ -8,13 +8,17 @@ import React, { useState } from 'react';
 
 import CatBlogPost from './cat-blog-post.tsx';
 import CatDetailsHeader from './cat-details-header.tsx';
+import CatFosterMainInfo from './cat-foster-main-info.tsx';
+import CatMainInfo from './cat-main-info.tsx';
 
 const CatDetails: React.FC<{
     selectedCat: AdminProfile;
     setSelectedCat: React.Dispatch<React.SetStateAction<AdminProfile | null>>;
+    /** Admins edit every field; fosters get the limited view. */
+    isAdmin: boolean;
     isDirty: boolean;
     onSaved: (cat: AdminProfile) => void;
-}> = ({ selectedCat, setSelectedCat, isDirty, onSaved }) => {
+}> = ({ selectedCat, setSelectedCat, isAdmin, isDirty, onSaved }) => {
     const { t } = useTranslation();
     const { showAlert } = useAlert();
     const [isSaving, setIsSaving] = useState(false);
@@ -42,6 +46,11 @@ const CatDetails: React.FC<{
                     <CatDetailsHeader selectedCat={selectedCat} />
 
                     <CatBlogPost selectedCat={selectedCat} setSelectedCat={setSelectedCat} />
+                    {isAdmin ? (
+                        <CatMainInfo selectedCat={selectedCat} setSelectedCat={setSelectedCat} />
+                    ) : (
+                        <CatFosterMainInfo selectedCat={selectedCat} setSelectedCat={setSelectedCat} />
+                    )}
 
                     <div className="sticky bottom-20 lg:bottom-6 z-10">
                         <div className="bg-white rounded-xl border border-gray-200 shadow-lg p-4">

@@ -54,6 +54,7 @@ const CatProfile: React.FC = () => {
                         <CatDetails
                             selectedCat={selectedCat}
                             setSelectedCat={setSelectedCat}
+                            isAdmin={false}
                             isDirty={isDirty}
                             onSaved={handleCatLoaded}
                         />

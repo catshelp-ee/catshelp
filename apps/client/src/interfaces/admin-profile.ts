@@ -82,7 +82,7 @@ export interface AdminProfile extends Record<PersonalityFlag, boolean>, Record<P
     catRoomArrivalDate: string | null;
     adoptionDate: string | null;
     /** Where the cat was found. */
-    findLocation: string;
+    location: string;
     findLocationDetails: string;
     lastOnFacebook: string | null;
     lastOnWebsite: string | null;

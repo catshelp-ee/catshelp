@@ -134,7 +134,7 @@ export const createDb = (currentUserId: number): MockDb => {
                 gender: { Male: 'ISANE', Female: 'EMANE', Unknown: '' }[cat.gender],
                 coatColor: 'TRIIBIK',
                 coatLength: 'LÜHIKARVALINE',
-                findLocation: cat.location,
+                location: cat.location,
                 microchip: `9900000000${cat.id}`,
                 fosterStayDuration: '2 kuud',
                 chronicConditions: cat.medicalOngoing ? 'Silmapõletik' : '',

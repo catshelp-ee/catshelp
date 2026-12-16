@@ -1,4 +1,3 @@
-import { StatusBadge } from '@components/StatusBadge.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
 import type { AdminProfile } from '@interfaces/admin-profile.ts';
 import { getCategoryKey } from '@utils/profile-utils.ts';
@@ -37,19 +36,18 @@ const CatDetailsHeader: React.FC<{ selectedCat: AdminProfile }> = ({ selectedCat
                             {t('catDetails.rescueId')}: {selectedCat.rankNr}
                         </p>
                         <div className="flex flex-wrap items-center gap-2">
-                            {selectedCat.status && <StatusBadge status={selectedCat.status} />}
                             {categoryKey && (
                                 <span className="text-sm px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full border border-gray-200">
                                     {t('catDetails.category')}: {t(categoryKey)}
                                 </span>
                             )}
-                            {selectedCat.careStatus && (
+                            {selectedCat.status && (
                                 <span
-                                    className={`text-sm px-2.5 py-1 rounded-full border ${careStatusStyle[selectedCat.careStatus] ?? 'bg-gray-50 text-gray-700 border-gray-200'}`}
+                                    className={`text-sm px-2.5 py-1 rounded-full border ${careStatusStyle[selectedCat.status] ?? 'bg-gray-50 text-gray-700 border-gray-200'}`}
                                 >
-                                    {careStatusOptions.includes(selectedCat.careStatus)
-                                        ? t(`catDetails.careStatusOptions.${selectedCat.careStatus}`)
-                                        : selectedCat.careStatus}
+                                    {careStatusOptions.includes(selectedCat.status)
+                                        ? t(`catDetails.careStatusOptions.${selectedCat.status}`)
+                                        : selectedCat.status}
                                 </span>
                             )}
                         </div>

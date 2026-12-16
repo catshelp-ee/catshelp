@@ -18,7 +18,9 @@ const CatBlogPost: React.FC<{
     // Insert emoji at cursor position
     const insertEmoji = (emoji: string) => {
         const textarea = document.getElementById('listingDescription') as HTMLTextAreaElement;
-        if (!textarea) return;
+        if (!textarea) {
+            return;
+        }
 
         const start = textarea.selectionStart;
         const end = textarea.selectionEnd;

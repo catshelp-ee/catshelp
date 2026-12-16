@@ -148,7 +148,6 @@ export const createDb = (currentUserId: number): MockDb => {
                 locationType: 'HOIUKODU',
                 town: cat.location,
                 fosterHomeName: users.find((u) => u.id === cat.fosterUserId)?.fullName ?? '',
-                careStatus: cat.medicalOngoing ? 'RAVI_POOLELI' : 'HOIUKODUS',
                 imageLink: '',
                 catRoomArrivalDate: null,
                 adoptionDate: null,

@@ -25,8 +25,8 @@ const CatDatesInfo: React.FC<CatSectionProps> = ({ selectedCat, setValue }) => {
                 </Field>
                 <Field label={t('catDetails.findLocation')}>
                     <Input
-                        value={selectedCat.findLocation || ''}
-                        onChange={(e) => setValue('findLocation', e.target.value)}
+                        value={selectedCat.location || ''}
+                        onChange={(e) => setValue('location', e.target.value)}
                         placeholder={t('catDetails.findLocationPlaceholder')}
                     />
                 </Field>

@@ -4,9 +4,14 @@ import { useTranslation } from '@hooks/use-translation.tsx';
 import moment from 'moment';
 import React from 'react';
 
-import { complexVaccineOptions, rabiesVaccineOptions, yesNoOptions } from './cat-options.ts';
 import type { CatSectionProps } from './form-fields.tsx';
 import { DateInput, Field, OptionSelect } from './form-fields.tsx';
+
+// Product names are stored as written.
+const complexVaccineOptions = ['Feligen CRP', 'Versifel CVR', 'Nobivac Tricat Trio'];
+const rabiesVaccineOptions = ['Feligen R', 'Biocan R', 'Versiguard', 'Rabisin Multi', 'Rabisin R', 'Rabigen Mono', 'Purevax RCP'];
+// Spayed / neutered as stored in the DB.
+const yesNoOptions = ['JAH', 'EI'];
 
 /** Vaccines are due this many years after the last one. Keep in sync with TreatmentService::INTERVALS. */
 const VACCINE_INTERVAL_YEARS = 2;

@@ -1,11 +1,17 @@
 import { Input } from '@components/ui/input.tsx';
 import { Textarea } from '@components/ui/textarea.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
+import { getCategoryKey } from '@utils/profile-utils.ts';
 import React from 'react';
 
-import { careStatusOptions, furLengthOptions, genderOptions, getCategoryKey, locationTypeOptions } from './cat-options.ts';
+import { careStatusOptions } from './care-status.ts';
 import type { CatSectionProps } from './form-fields.tsx';
 import { BooleanSelect, DateInput, Field, OptionSelect } from './form-fields.tsx';
+
+// Option values as stored in the DB (UPPER_SNAKE_CASE, see Animal::normalizeOption).
+const genderOptions = ['ISANE', 'EMANE'];
+const furLengthOptions = ['LÜHIKARVALINE', 'POOLPIKK_KARV', 'PIKAKARVALINE'];
+const locationTypeOptions = ['HOIUKODU', 'KASSITUBA', 'ÕUES'];
 
 /** "Põhiandmed": identification, location, foster home and basic info. */
 const CatBaseInfo: React.FC<CatSectionProps> = ({ selectedCat, setValue }) => {

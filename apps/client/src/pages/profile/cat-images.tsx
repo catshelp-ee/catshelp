@@ -120,8 +120,7 @@ const CatImages: React.FC<{
             >
                 <Upload className="w-10 h-10 mx-auto mb-3 text-gray-400" />
                 <div className="text-sm text-gray-600 mb-1">
-                    {t('photoGallery.dragDrop')}{' '}
-                    <span className="text-emerald-600 hover:text-emerald-700 font-medium">{t('photoGallery.browse')}</span>
+                    {t('photoGallery.dragDrop')} <span className="text-emerald-600 hover:text-emerald-700 font-medium">{t('photoGallery.browse')}</span>
                     <input
                         type="file"
                         multiple

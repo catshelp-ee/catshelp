@@ -1,7 +1,7 @@
 import { Input } from '@components/ui/input.tsx';
 import { Textarea } from '@components/ui/textarea.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
-import { getCategoryKey } from '@utils/profile-utils.ts';
+import { formatOptionValue, getCategoryKey } from '@utils/profile-utils.ts';
 import React from 'react';
 
 import { careStatusOptions } from './care-status.ts';
@@ -73,7 +73,7 @@ const CatBaseInfo: React.FC<CatSectionProps> = ({ selectedCat, setValue }) => {
                     />
                 </Field>
                 <Field label={t('catDetails.color')}>
-                    <Input value={selectedCat.coatColor || ''} onChange={(e) => setValue('coatColor', e.target.value)} />
+                    <Input value={formatOptionValue(selectedCat.coatColor)} onChange={(e) => setValue('coatColor', e.target.value)} />
                 </Field>
 
                 {/* Row 4: Fur, chip */}

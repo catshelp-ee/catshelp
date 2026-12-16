@@ -4,6 +4,7 @@ import { Textarea } from '@components/ui/textarea.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
 import type { AdminProfile } from '@interfaces/admin-profile.ts';
 import { formatDate } from '@utils/date-utils.ts';
+import { formatOptionValue } from '@utils/profile-utils.ts';
 import React from 'react';
 
 /** The foster's "Põhiandmed" card: base facts are read-only, only care notes are editable. */
@@ -12,6 +13,8 @@ const CatFosterMainInfo: React.FC<{
     setSelectedCat: React.Dispatch<React.SetStateAction<AdminProfile | null>>;
 }> = ({ selectedCat, setSelectedCat }) => {
     const { t } = useTranslation();
+    // Translated label of a stored option value, or the value itself made readable.
+    const optionLabel = (prefix: string, value: string) => (value ? t(`${prefix}.${value}`) || formatOptionValue(value) : '');
     const setValue = <K extends keyof AdminProfile>(key: K, value: AdminProfile[K]) => {
         setSelectedCat({ ...selectedCat, [key]: value });
     };
@@ -30,15 +33,15 @@ const CatFosterMainInfo: React.FC<{
                 </div>
                 <div>
                     <p className="text-gray-600 mb-1">{t('catDetails.gender')}</p>
-                    <p className="text-gray-900">{selectedCat.gender ? t(selectedCat.gender) || selectedCat.gender : ''}</p>
+                    <p className="text-gray-900">{optionLabel('catDetails.genderOptions', selectedCat.gender)}</p>
                 </div>
                 <div>
                     <p className="text-gray-600 mb-1">{t('catDetails.color')}</p>
-                    <p className="text-gray-900">{selectedCat.coatColor}</p>
+                    <p className="text-gray-900">{formatOptionValue(selectedCat.coatColor)}</p>
                 </div>
                 <div>
                     <p className="text-gray-600 mb-1">{t('catDetails.furLength')}</p>
-                    <p className="text-gray-900">{selectedCat.coatLength}</p>
+                    <p className="text-gray-900">{optionLabel('catDetails.furLengthOptions', selectedCat.coatLength)}</p>
                 </div>
                 <div>
                     <p className="text-gray-600 mb-1">{t('catDetails.location')}</p>

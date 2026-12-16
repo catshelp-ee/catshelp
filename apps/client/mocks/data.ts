@@ -132,8 +132,8 @@ export const createDb = (currentUserId: number): MockDb => {
                 rescueDate: new Date(daysFromNow(-60)),
                 // Profile DTO returns raw DB values (uppercase Estonian), unlike the summary DTO.
                 gender: { Male: 'ISANE', Female: 'EMANE', Unknown: '' }[cat.gender],
-                coatColor: 'TRIIBIK',
-                coatLength: 'LÜHIKARVALINE',
+                coatColor: 'TRIIBULINE',
+                coatLength: 'LÜHIKE',
                 location: cat.location,
                 microchip: `9900000000${cat.id}`,
                 fosterStayDuration: '2 kuud',

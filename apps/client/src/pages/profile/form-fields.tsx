@@ -3,6 +3,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useTranslation } from '@hooks/use-translation.tsx';
 import type { AdminProfile } from '@interfaces/admin-profile.ts';
 import { formatDate } from '@utils/date-utils.ts';
+import { formatOptionValue } from '@utils/profile-utils.ts';
 import React from 'react';
 
 /** Radix Select can't use '' as an item value, so "no value" gets its own sentinel. */
@@ -37,7 +38,7 @@ export const OptionSelect: React.FC<{
     const allOptions = value && !options.includes(value) ? [...options, value] : options;
     const label = (option: string) => {
         if (!labelPrefix || !options.includes(option)) {
-            return option;
+            return formatOptionValue(option);
         }
         return t(`${labelPrefix}.${option}`);
     };

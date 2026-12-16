@@ -35,7 +35,6 @@ const CatDetails: React.FC<{
 
     return (
         <>
-            {' '}
             {Object.keys(selectedCat || {}).length > 0 && (
                 <div className="space-y-6">
 

@@ -3,6 +3,7 @@
 namespace App\DTOs\Animal;
 
 use App\Models\Animal;
+use App\Services\TreatmentService;
 
 readonly class AnimalSummaryDTO
 {
@@ -28,7 +29,8 @@ readonly class AnimalSummaryDTO
     public static function fromModel(Animal $animal): self
     {
         $profileFile = $animal->files->firstWhere('type', 'profile');
-        $imageData = $profileFile ? "/api/animals/{$animal->id}/profile-image" : '';
+        // The file id in the URL changes with the profile picture, so the browser's cached copy (see AnimalController::profileImage) is not reused.
+        $imageData = $profileFile ? "/api/animals/{$animal->id}/profile-image?v={$profileFile->id}" : '';
 
         $fosterHome = $animal->fosterHomes->first();
 
@@ -47,7 +49,7 @@ readonly class AnimalSummaryDTO
             medicalOngoing: false,
             overdueCount: $animal->reminders()->where('due_date', '<', now())->count(),
             dueSoonCount: $animal->reminders()->whereBetween('due_date', [now(), now()->addDays(7)])->count(),
-            complexVaccineDate: $animal->treatments->firstWhere('treatment_name', 'COMPLEX_VACCINE')?->next_visit_date?->format('Y-m-d'),
+            complexVaccineDate: $animal->treatments->firstWhere('treatment_type', TreatmentService::COMPLEX_VACCINE)?->next_visit_date?->format('Y-m-d'),
             published: false
         );
     }

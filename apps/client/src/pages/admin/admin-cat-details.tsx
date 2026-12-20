@@ -1,37 +1,48 @@
+import { animalsApi } from '@api/animals.service.ts';
+import { Button } from '@components/ui/button.tsx';
+import { useAlert } from '@context/alert-context.tsx';
+import { useTranslation } from '@hooks/use-translation.tsx';
 import type { AdminProfile } from '@interfaces/admin-profile.ts';
-import CatDetails from '@pages/profile/cat-details.tsx';
+import { Save } from 'lucide-react';
 import React, { useState } from 'react';
 
-
 const AdminCatDetails: React.FC<{
-    selectedCat: AdminProfile,
-    setSelectedCat: React.Dispatch<React.SetStateAction<AdminProfile | null>>
+    selectedCat: AdminProfile;
+    setSelectedCat: React.Dispatch<React.SetStateAction<AdminProfile | null>>;
 }> = ({ selectedCat, setSelectedCat }) => {
+    const { t } = useTranslation();
+    const { showAlert } = useAlert();
+    const [isSaving, setIsSaving] = useState(false);
     // Starts false: the parent remounts this per cat (key), so a newly opened cat has nothing unsaved.
     const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
-    // Every edit goes through here, so an edit marks the cat as having unsaved changes.
-    const handleCatChange: React.Dispatch<React.SetStateAction<AdminProfile | null>> = (cat) => {
-        setSelectedCat(cat);
-        setHasUnsavedChanges(true);
-    };
-
-    const handleSaved = (cat: AdminProfile) => {
-        setSelectedCat(cat);
-        setHasUnsavedChanges(false);
+    const handleSave = async () => {
+        if (!hasUnsavedChanges || isSaving) {
+            return;
+        }
+        setIsSaving(true);
+        try {
+            setSelectedCat(await animalsApi.updateAdminProfile(selectedCat));
+            setHasUnsavedChanges(false);
+            showAlert('Success', t('catDetails.saved'));
+        } catch {
+            showAlert('Error', t('saveError'));
+        } finally {
+            setIsSaving(false);
+        }
     };
 
     return (
-        <>
-            {selectedCat && (
-                <CatDetails
-                    selectedCat={selectedCat}
-                    setSelectedCat={handleCatChange}
-                    hasUnsavedChanges={hasUnsavedChanges}
-                    onSaved={handleSaved}
-                />
-            )}
-        </>
+        <div className="space-y-6">
+            <div className="sticky bottom-20 lg:bottom-6 z-10">
+                <div className="bg-white rounded-xl border border-gray-200 shadow-lg p-4">
+                    <Button onClick={handleSave} disabled={!hasUnsavedChanges || isSaving} className="w-full bg-emerald-600 hover:bg-emerald-700" size="lg">
+                        <Save className="w-4 h-4 mr-2" />
+                        {t('saveAndUpdate')}
+                    </Button>
+                </div>
+            </div>
+        </div>
     );
 };
 

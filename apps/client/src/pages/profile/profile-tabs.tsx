@@ -1,4 +1,3 @@
-import type { AdminProfile } from '@interfaces/admin-profile.ts';
 import { useAlert } from '@context/alert-context.tsx';
 import React, { useState, useEffect } from 'react';
 import { AnimalSummary } from '@interfaces/animal-summary.ts';

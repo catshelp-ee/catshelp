@@ -16,7 +16,7 @@ const AdminCatProfile: React.FC = () => {
     useEffect(() => {
         const loadCat = async () => {
             try {
-                const catProfile = await animalsApi.getAnimal(parseInt(params.id ?? ''));
+                const catProfile = await animalsApi.getAdminProfile(parseInt(params.id ?? ''));
                 setSelectedCat(catProfile);
             } catch (error) {
                 console.error('Error loading cat profiles:', error);

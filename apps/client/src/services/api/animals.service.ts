@@ -25,4 +25,6 @@ export const animalsApi = {
 
     createAnimal: (payload: CreateAnimalPayload): Promise<number> => axios.post<number>('/api/animals', payload, { withCredentials: true }).then((r) => r.data),
     updateAnimal: (cat: Profile): Promise<Profile> => axios.put<Profile>('/api/animals', cat).then((r) => r.data),
+    getAdminProfile: (animalId: number): Promise<AdminProfile> => animalsApi.getAnimal(animalId).then(toAdminProfile),
+    updateAdminProfile: (cat: AdminProfile): Promise<AdminProfile> => animalsApi.updateAnimal(toProfileDto(cat)).then(toAdminProfile),
 };

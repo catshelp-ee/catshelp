@@ -1,4 +1,3 @@
-import type { AdminProfile } from '@interfaces/admin-profile.ts';
 import { useAlert } from '@context/alert-context.tsx';
 import { useIsMobile } from '@context/is-mobile-context.tsx';
 import { observer } from 'mobx-react-lite';
@@ -22,6 +21,11 @@ const CatProfile: React.FC = () => {
     const handleAnimalSave = useCallback((cat: Profile | null) => {
         setSelectedAnimal(cat);
         setHasUnsavedChanges(false);
+    }, []);
+
+    const handleAnimalChange: React.Dispatch<React.SetStateAction<Profile | null>> = useCallback((cat) => {
+        setSelectedAnimal(cat);
+        setHasUnsavedChanges(true);
     }, []);
 
     const { user } = AuthStore;
@@ -53,6 +57,7 @@ const CatProfile: React.FC = () => {
                     {selectedAnimal && (
                         <CatDetails
                             selectedAnimal={selectedAnimal}
+                            setSelectedAnimal={handleAnimalChange}
                             hasUnsavedChanges={hasUnsavedChanges}
                             handleAnimalSave={handleAnimalSave}
                         />

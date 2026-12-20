@@ -6,14 +6,15 @@ import { animalsApi } from '@api/animals.service.ts';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select.tsx';
 import { Check } from 'lucide-react';
 import { useTranslation } from '@hooks/use-translation.tsx';
+import { Profile } from '@interfaces/profile.ts';
 
 interface TabProps {
     cats: AnimalSummary[];
-    onCatLoaded: (cat: AdminProfile | null) => void;
+    handleAnimalSave: (cat: Profile | null) => void;
     hasUnsavedChanges: boolean;
 }
 
-const ProfileTab: React.FC<TabProps> = ({ cats, onCatLoaded, hasUnsavedChanges }) => {
+const ProfileTab: React.FC<TabProps> = ({ cats, handleAnimalSave, hasUnsavedChanges }) => {
     const { t } = useTranslation();
     const getTabFromURL = () => {
         const params = new URLSearchParams(window.location.search);
@@ -50,7 +51,6 @@ const ProfileTab: React.FC<TabProps> = ({ cats, onCatLoaded, hasUnsavedChanges }
         window.history.pushState({}, '', url);
     };
 
-    // Listen for browser back/forward navigation
     useEffect(() => {
         const handlePopState = () => {
             setActiveTab(getTabFromURL());
@@ -59,11 +59,11 @@ const ProfileTab: React.FC<TabProps> = ({ cats, onCatLoaded, hasUnsavedChanges }
         const loadCat = async () => {
             try {
                 const catProfile = await animalsApi.getAnimal(activeTab);
-                onCatLoaded(catProfile);
+                handleAnimalSave(catProfile);
             } catch (error) {
                 console.error('Error loading cat profiles:', error);
                 showAlert('Error', 'Kassi andmete pärimine ebaõnnestus');
-                onCatLoaded(null);
+                handleAnimalSave(null);
             }
         };
 

@@ -20,11 +20,9 @@ export const animalsApi = {
             })
             .then((r) => r.data),
 
-    getAnimal: (animalId: number): Promise<AdminProfile> => axios.get<Profile>(`/api/animals/${animalId}/profile`).then((r) => toAdminProfile(r.data)),
+    getAnimal: (animalId: number): Promise<Profile> => axios.get<Profile>(`/api/animals/${animalId}/profile`).then((r) => r.data),
     getAnimals: (): Promise<AnimalSummary[]> => axios.get<AnimalSummary[]>(`/api/animals`).then((r) => r.data),
 
-    /** Creates a new animal and resolves to its id. */
     createAnimal: (payload: CreateAnimalPayload): Promise<number> => axios.post<number>('/api/animals', payload, { withCredentials: true }).then((r) => r.data),
-    /** Saves the profile and returns the server's copy (new images get their real ids). */
-    updateAnimal: (cat: AdminProfile): Promise<AdminProfile> => axios.put<Profile>('/api/animals', toProfileDto(cat)).then((r) => toAdminProfile(r.data)),
+    updateAnimal: (cat: Profile): Promise<Profile> => axios.put<Profile>('/api/animals', cat).then((r) => r.data),
 };

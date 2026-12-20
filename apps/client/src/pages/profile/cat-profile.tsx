@@ -9,25 +9,21 @@ import ProfileTabs from './profile-tabs.tsx';
 import AuthStore from '@stores/AuthStore.ts';
 import { usersApi } from '@api/users.service.ts';
 import { AnimalSummary } from '@interfaces/animal-summary.ts';
+import { Profile } from '@interfaces/profile.ts';
 
 const CatProfile: React.FC = () => {
     const { showAlert } = useAlert();
     const [cats, setCats] = useState<AnimalSummary[]>([]);
-    const [selectedCat, setSelectedCat] = useState<AdminProfile | null>(null);
+    const [selectedAnimal, setSelectedAnimal] = useState<Profile | null>(null);
     const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
     const isMobile = useIsMobile();
 
     // A loaded or just saved cat has nothing unsaved.
-    const handleCatLoaded = useCallback((cat: AdminProfile | null) => {
-        setSelectedCat(cat);
+    const handleAnimalSave = useCallback((cat: Profile | null) => {
+        setSelectedAnimal(cat);
         setHasUnsavedChanges(false);
     }, []);
 
-    // Every edit goes through here, so an edit marks the cat as having unsaved changes.
-    const handleCatChange: React.Dispatch<React.SetStateAction<AdminProfile | null>> = useCallback((cat) => {
-        setSelectedCat(cat);
-        setHasUnsavedChanges(true);
-    }, []);
     const { user } = AuthStore;
 
     useEffect(() => {
@@ -53,13 +49,12 @@ const CatProfile: React.FC = () => {
         <div className="space-y-6">
             {cats.length !== 0 && (
                 <>
-                    <ProfileTabs cats={cats} onCatLoaded={handleCatLoaded} hasUnsavedChanges={hasUnsavedChanges} />
-                    {selectedCat && (
+                    <ProfileTabs cats={cats} handleAnimalSave={handleAnimalSave} hasUnsavedChanges={hasUnsavedChanges} />
+                    {selectedAnimal && (
                         <CatDetails
-                            selectedCat={selectedCat}
-                            setSelectedCat={handleCatChange}
+                            selectedAnimal={selectedAnimal}
                             hasUnsavedChanges={hasUnsavedChanges}
-                            onSaved={handleCatLoaded}
+                            handleAnimalSave={handleAnimalSave}
                         />
                     )}
                 </>

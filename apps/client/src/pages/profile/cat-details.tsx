@@ -3,16 +3,17 @@ import { Button } from '@components/ui/button.tsx';
 import { useAlert } from '@context/alert-context.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
 import type { AdminProfile } from '@interfaces/admin-profile.ts';
+import { Profile } from '@interfaces/profile.ts';
+import { toAdminProfile } from '@utils/profile-utils.ts';
 import { Save } from 'lucide-react';
 import React, { useState } from 'react';
 
 
 const CatDetails: React.FC<{
-    selectedCat: AdminProfile;
-    setSelectedCat: React.Dispatch<React.SetStateAction<AdminProfile | null>>;
+    selectedAnimal: Profile;
     hasUnsavedChanges: boolean;
-    onSaved: (cat: AdminProfile) => void;
-}> = ({ selectedCat, hasUnsavedChanges, onSaved }) => {
+    handleAnimalSave: (cat: Profile) => void;
+}> = ({ selectedAnimal, hasUnsavedChanges, handleAnimalSave }) => {
     const { t } = useTranslation();
     const { showAlert } = useAlert();
     const [isSaving, setIsSaving] = useState(false);
@@ -23,8 +24,8 @@ const CatDetails: React.FC<{
         }
         setIsSaving(true);
         try {
-            // Use the server's copy so newly uploaded images get their real ids.
-            onSaved(await animalsApi.updateAnimal(selectedCat));
+            const animal = await animalsApi.updateAnimal(selectedAnimal);
+            handleAnimalSave(animal);
             showAlert('Success', t('catDetails.saved'));
         } catch {
             showAlert('Error', t('saveError'));
@@ -35,9 +36,8 @@ const CatDetails: React.FC<{
 
     return (
         <>
-            {Object.keys(selectedCat || {}).length > 0 && (
+            {Object.keys(selectedAnimal || {}).length > 0 && (
                 <div className="space-y-6">
-
                     <div className="sticky bottom-20 lg:bottom-6 z-10">
                         <div className="bg-white rounded-xl border border-gray-200 shadow-lg p-4">
                             <Button onClick={handleSave} disabled={!hasUnsavedChanges || isSaving} className="w-full bg-emerald-600 hover:bg-emerald-700" size="lg">

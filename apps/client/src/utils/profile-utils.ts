@@ -1,44 +1,5 @@
-import type { AdminProfile, PersonalityFlag, PersonalityOption } from '@interfaces/admin-profile.ts';
+import type { AdminProfile } from '@interfaces/admin-profile.ts';
 import type { Profile } from '@interfaces/profile.ts';
-
-/** Every personalityInfo key; typed as a Record so the compiler flags a missing or unknown key. */
-const PERSONALITY_KEYS: Record<PersonalityFlag | PersonalityOption, true> = {
-    bold: true,
-    shy: true,
-    active: true,
-    veryActive: true,
-    calm: true,
-    friendly: true,
-    grumpy: true,
-    vocal: true,
-    dislikesTouching: true,
-    sociable: true,
-    aloof: true,
-    goodAppetite: true,
-    curious: true,
-    playful: true,
-    stressed: true,
-    sensitive: true,
-    peaceful: true,
-    selfish: true,
-    hisses: true,
-    beingOnLap: true,
-    sleepsCuddling: true,
-    likesPetting: true,
-    likesAttention: true,
-    likesPlayingWithPeople: true,
-    likesPlayingAlone: true,
-    usesLitterbox: true,
-    usesScratchingpost: true,
-    selectiveWithFood: true,
-    adaptable: true,
-    scratchesFurniture: true,
-    trusting: true,
-    attitudeTowardsCats: true,
-    attitudeTowardsDogs: true,
-    attitudeTowardsChildren: true,
-    suitabilityForIndoorOrOutdoor: true,
-};
 
 /** API shape -> flat AdminProfile. */
 export const toAdminProfile = (profile: Profile): AdminProfile => {
@@ -49,28 +10,91 @@ export const toAdminProfile = (profile: Profile): AdminProfile => {
 };
 
 /** Flat AdminProfile -> API shape. */
-export const toProfileDto = (cat: AdminProfile): Profile => {
-    const { animalId, images, listingTitle, listingDescription, ...rest } = cat;
-    const mainInfo: Record<string, unknown> = {};
-    const personalityInfo: Record<string, unknown> = { description: '' };
-
-    for (const [key, value] of Object.entries(rest)) {
-        if (key in PERSONALITY_KEYS) {
-            personalityInfo[key] = value;
-        } else {
-            mainInfo[key] = value;
-        }
-    }
-
-    return {
-        animalId,
-        images,
-        listingTitle,
-        listingDescription,
-        mainInfo: mainInfo as Profile['mainInfo'],
-        personalityInfo: personalityInfo as Profile['personalityInfo'],
-    };
-};
+export const toProfileDto = (cat: AdminProfile): Profile => ({
+    animalId: cat.animalId,
+    images: cat.images,
+    listingTitle: cat.listingTitle,
+    listingDescription: cat.listingDescription,
+    mainInfo: {
+        name: cat.name,
+        rankNr: cat.rankNr,
+        status: cat.status,
+        locationType: cat.locationType,
+        town: cat.town,
+        fosterHomeName: cat.fosterHomeName,
+        contractSigned: cat.contractSigned,
+        indoorCat: cat.indoorCat,
+        birthDate: cat.birthDate,
+        gender: cat.gender,
+        coatColor: cat.coatColor,
+        coatLength: cat.coatLength,
+        microchip: cat.microchip,
+        chipRegisteredWithUs: cat.chipRegisteredWithUs,
+        imageLink: cat.imageLink,
+        additionalNotes: cat.additionalNotes,
+        rescueDate: cat.rescueDate,
+        catRoomArrivalDate: cat.catRoomArrivalDate,
+        adoptionDate: cat.adoptionDate,
+        location: cat.location,
+        findLocationDetails: cat.findLocationDetails,
+        lastOnFacebook: cat.lastOnFacebook,
+        lastOnWebsite: cat.lastOnWebsite,
+        fosterStayDuration: cat.fosterStayDuration,
+        rescueStory: cat.rescueStory,
+        complexVaccineName: cat.complexVaccineName,
+        complexVaccineDate: cat.complexVaccineDate,
+        nextComplexVaccineDate: cat.nextComplexVaccineDate,
+        rabiesVaccineName: cat.rabiesVaccineName,
+        rabiesVaccineDate: cat.rabiesVaccineDate,
+        nextRabiesVaccineDate: cat.nextRabiesVaccineDate,
+        spayedOrNeutered: cat.spayedOrNeutered,
+        dewormingName: cat.dewormingName,
+        lastDewormingDate: cat.lastDewormingDate,
+        chronicConditions: cat.chronicConditions,
+        otherNotes: cat.otherNotes,
+        description: cat.description,
+        specialRequirementsForNewFamily: cat.specialRequirementsForNewFamily,
+    },
+    personalityInfo: {
+        bold: cat.bold,
+        shy: cat.shy,
+        active: cat.active,
+        veryActive: cat.veryActive,
+        calm: cat.calm,
+        friendly: cat.friendly,
+        grumpy: cat.grumpy,
+        vocal: cat.vocal,
+        dislikesTouching: cat.dislikesTouching,
+        sociable: cat.sociable,
+        aloof: cat.aloof,
+        goodAppetite: cat.goodAppetite,
+        curious: cat.curious,
+        playful: cat.playful,
+        stressed: cat.stressed,
+        sensitive: cat.sensitive,
+        peaceful: cat.peaceful,
+        selfish: cat.selfish,
+        hisses: cat.hisses,
+        beingOnLap: cat.beingOnLap,
+        sleepsCuddling: cat.sleepsCuddling,
+        likesPetting: cat.likesPetting,
+        likesAttention: cat.likesAttention,
+        likesPlayingWithPeople: cat.likesPlayingWithPeople,
+        likesPlayingAlone: cat.likesPlayingAlone,
+        usesLitterbox: cat.usesLitterbox,
+        usesScratchingpost: cat.usesScratchingpost,
+        selectiveWithFood: cat.selectiveWithFood,
+        adaptable: cat.adaptable,
+        scratchesFurniture: cat.scratchesFurniture,
+        trusting: cat.trusting,
+        attitudeTowardsCats: cat.attitudeTowardsCats,
+        attitudeTowardsDogs: cat.attitudeTowardsDogs,
+        attitudeTowardsChildren: cat.attitudeTowardsChildren,
+        suitabilityForIndoorOrOutdoor: cat.suitabilityForIndoorOrOutdoor,
+        // Unused by the API; the cat's description is mainInfo.description.
+        description: '',
+    },
+});
 
 /** Readable form of a stored option value: the server keeps them UPPER_SNAKE (HALL_VALGEGA -> HALL VALGEGA). */
 export const formatOptionValue = (value: string | null | undefined): string => (value ?? '').replace(/_/g, ' ');

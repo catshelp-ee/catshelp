@@ -248,11 +248,17 @@ export const translations = {
         name: { et: 'Kassi nimi', en: 'Cat name', ru: 'Имя кошки' },
         rankNr: { et: 'Reg. number', en: 'Reg. number', ru: 'Рег. номер' },
         datesAndHistory: { et: 'Kuupäevad ja asukoht', en: 'Dates and location', ru: 'Даты и местоположение' },
+        healthInfo: { et: 'Terviseandmed', en: 'Health information', ru: 'Данные о здоровье' },
+        spayedOrNeutered: { et: 'Lõigatud (steriliseeritud)', en: 'Spayed / neutered', ru: 'Стерилизован(а)' },
         chipRegisteredWithUs: { et: 'Kiip LLR-is MTÜ nimel', en: 'Chip registered to the NGO', ru: 'Чип зарегистрирован на НКО' },
         under1Year: { et: 'Alla 1-aastased', en: 'Under 1 year', ru: 'Младше 1 года' },
         over1Year: { et: 'Üle 1-aastased', en: 'Over 1 year', ru: 'Старше 1 года' },
         yes: { et: 'Jah', en: 'Yes', ru: 'Да' },
         no: { et: 'Ei', en: 'No', ru: 'Нет' },
+        yesNoOptions: {
+            JAH: { et: 'Jah', en: 'Yes', ru: 'Да' },
+            EI: { et: 'Ei', en: 'No', ru: 'Нет' },
+        },
         saved: { et: 'Valmis! Muudatused salvestatud.', en: 'Done! Changes saved.', ru: 'Готово! Изменения сохранены.' },
         unsavedChanges: {
             et: 'Salvestamata muudatused lähevad kaotsi. Kas avada teine profiil?',
@@ -295,6 +301,18 @@ export const translations = {
         findLocationDetailsPlaceholder: { et: 'Täpsem kirjeldus', en: 'More detailed description', ru: 'Более подробное описание' },
         lastOnFacebook: { et: 'Viimati FB-s', en: 'Last on Facebook', ru: 'Последний раз в FB' },
         lastOnWebsite: { et: 'Viimati kodulehel', en: 'Last on website', ru: 'Последний раз на сайте' },
+        complexVaccine: { et: 'Kompleksvaktsiin', en: 'Combination vaccine', ru: 'Комплексная вакцина' },
+        complexVaccineDate: { et: 'Kompleksvaktsiini kuupäev', en: 'Combination vaccine date', ru: 'Дата комплексной вакцины' },
+        nextComplexVaccineDate: { et: 'Järgmise vaktsiini aeg', en: 'Next vaccine date', ru: 'Дата следующей вакцины' },
+        rabiesVaccine: { et: 'Marutaudi vaktsiin', en: 'Rabies vaccine', ru: 'Вакцина от бешенства' },
+        rabiesVaccineDate: { et: 'Marutaudi vaktsiini kuupäev', en: 'Rabies vaccine date', ru: 'Дата вакцины от бешенства' },
+        nextRabiesVaccineDate: { et: 'Järgmine marutaudi aeg', en: 'Next rabies vaccine date', ru: 'Следующая вакцина от бешенства' },
+        selectVaccine: { et: 'Vali vaktsiin', en: 'Select vaccine', ru: 'Выберите вакцину' },
+        lastDewormingDate: { et: 'Ussirohu/turjatilga kp', en: 'Deworming / spot-on date', ru: 'Дата дегельминтизации' },
+        dewormingName: { et: 'Ussirohu/turjatilga nimi', en: 'Deworming / spot-on product', ru: 'Препарат от паразитов' },
+        dewormingNamePlaceholder: { et: 'Nt Profender, Milbemax', en: 'E.g. Profender, Milbemax', ru: 'Напр. Profender, Milbemax' },
+        otherNotes: { et: 'Muu', en: 'Other', ru: 'Другое' },
+        otherNotesPlaceholder: { et: 'Muu oluline info', en: 'Other important information', ru: 'Другая важная информация' },
 
         habitsOptions: {
             title: {

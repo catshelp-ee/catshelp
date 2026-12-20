@@ -1,13 +1,15 @@
 import { useTranslation } from '@hooks/use-translation.tsx';
-import type { AdminProfile } from '@interfaces/admin-profile.ts';
+import type { ImageDto } from '@interfaces/profile.ts';
 import { readFileAsDataURL, resizeImage } from '@utils/image-utils.ts';
 import { Star, Trash2, Upload } from 'lucide-react';
 import React, { useState } from 'react';
 
 const CatImages: React.FC<{
-    selectedCat: AdminProfile;
-    setSelectedCat: React.Dispatch<React.SetStateAction<AdminProfile | null>>;
-}> = ({ selectedCat, setSelectedCat }) => {
+    animalId: number;
+    catName: string;
+    images: ImageDto[];
+    setImages: (images: ImageDto[]) => void;
+}> = ({ animalId, catName, images, setImages }) => {
     const { t } = useTranslation();
     const [isDragging, setIsDragging] = useState(false);
 
@@ -28,24 +30,20 @@ const CatImages: React.FC<{
                 };
             }),
         );
-        const updatedCatInfo = { ...selectedCat, images: selectedCat.images.concat(newImages) };
-        setSelectedCat(updatedCatInfo);
+        setImages(images.concat(newImages));
     };
 
     const handleSetProfile = (index: number) => {
-        // New objects (no in-place mutation) so the saved snapshot stays intact for dirty checking.
-        const updatedImages = selectedCat.images.map((img, i) => {
+        // New objects rather than mutating the images in place.
+        const updatedImages = images.map((img, i) => {
             const type = i === index ? 'profile' : 'image';
             return img.type === type ? img : { ...img, type };
         });
-        const updatedCatInfo = { ...selectedCat, images: updatedImages };
-        setSelectedCat(updatedCatInfo);
+        setImages(updatedImages);
     };
 
     const handleRemove = (index: number) => {
-        const newImages = selectedCat.images.filter((_, i) => i !== index);
-        const updatedCatInfo = { ...selectedCat, images: newImages };
-        setSelectedCat(updatedCatInfo);
+        setImages(images.filter((_, i) => i !== index));
     };
 
     return (
@@ -53,18 +51,18 @@ const CatImages: React.FC<{
             <h2 className="text-lg font-semibold text-gray-900 mb-4">{t('photoGallery.title')}</h2>
 
             {/* Photo gallery grid */}
-            {selectedCat.images.length > 0 && (
+            {images.length > 0 && (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mb-6">
-                    {selectedCat.images.map((image, index) => {
+                    {images.map((image, index) => {
                         const isProfilePic = image.type === 'profile';
                         return (
-                            <div key={`${selectedCat.animalId}-${index}`} className="relative group">
+                            <div key={`${animalId}-${index}`} className="relative group">
                                 <div
                                     className={`aspect-square rounded-lg overflow-hidden border-2 transition-colors ${
                                         isProfilePic ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-gray-200 hover:border-gray-300'
                                     }`}
                                 >
-                                    <img src={image.data} alt={`${selectedCat.name} foto ${index + 1}`} className="w-full h-full object-cover" />
+                                    <img src={image.data} alt={`${catName} foto ${index + 1}`} className="w-full h-full object-cover" />
                                 </div>
 
                                 {/* Profile pic badge */}

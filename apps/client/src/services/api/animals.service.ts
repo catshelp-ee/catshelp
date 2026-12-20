@@ -20,6 +20,11 @@ export const animalsApi = {
             })
             .then((r) => r.data),
 
+    /** The profile as a foster sees it (the user cat profile page). */
+    getProfile: (animalId: number): Promise<Profile> => axios.get<Profile>(`/api/animals/${animalId}/profile`).then((r) => r.data),
+    /** Saves a foster's edits and returns the server's copy. */
+    updateProfile: (profile: Profile): Promise<Profile> => axios.put<Profile>('/api/animals', profile).then((r) => r.data),
+    /** The flat profile the admin page edits. */
     getAnimal: (animalId: number): Promise<AdminProfile> => axios.get<Profile>(`/api/animals/${animalId}/profile`).then((r) => toAdminProfile(r.data)),
     getAnimals: (): Promise<AnimalSummary[]> => axios.get<AnimalSummary[]>(`/api/animals`).then((r) => r.data),
 

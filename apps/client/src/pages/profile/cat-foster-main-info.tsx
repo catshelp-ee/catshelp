@@ -2,22 +2,21 @@ import { Input } from '@components/ui/input.tsx';
 import { Label } from '@components/ui/label.tsx';
 import { Textarea } from '@components/ui/textarea.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
-import type { AdminProfile } from '@interfaces/admin-profile.ts';
+import type { Profile } from '@interfaces/profile.ts';
 import { formatDate } from '@utils/date-utils.ts';
 import { formatOptionValue } from '@utils/profile-utils.ts';
 import React from 'react';
 
 /** The foster's "Põhiandmed" card: base facts are read-only, only care notes are editable. */
+type MainInfo = Profile['mainInfo'];
+
 const CatFosterMainInfo: React.FC<{
-    selectedCat: AdminProfile;
-    setSelectedCat: React.Dispatch<React.SetStateAction<AdminProfile | null>>;
-}> = ({ selectedCat, setSelectedCat }) => {
+    mainInfo: MainInfo;
+    setValue: <K extends keyof MainInfo>(key: K, value: MainInfo[K]) => void;
+}> = ({ mainInfo, setValue }) => {
     const { t } = useTranslation();
     // Translated label of a stored option value, or the value itself made readable.
     const optionLabel = (prefix: string, value: string) => (value ? t(`${prefix}.${value}`) || formatOptionValue(value) : '');
-    const setValue = <K extends keyof AdminProfile>(key: K, value: AdminProfile[K]) => {
-        setSelectedCat({ ...selectedCat, [key]: value });
-    };
 
     return (
         <div className="bg-white rounded-xl border border-gray-200 p-6">
@@ -25,31 +24,31 @@ const CatFosterMainInfo: React.FC<{
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 <div>
                     <p className="text-gray-600 mb-1">{t('catDetails.birthDate')}</p>
-                    <p className="text-gray-900">{formatDate(selectedCat.birthDate, 'YYYY-MM-DD')}</p>
+                    <p className="text-gray-900">{formatDate(mainInfo.birthDate, 'YYYY-MM-DD')}</p>
                 </div>
                 <div>
                     <p className="text-gray-600 mb-1">{t('catDetails.rescueDate')}</p>
-                    <p className="text-gray-900">{formatDate(selectedCat.rescueDate, 'YYYY-MM-DD')}</p>
+                    <p className="text-gray-900">{formatDate(mainInfo.rescueDate, 'YYYY-MM-DD')}</p>
                 </div>
                 <div>
                     <p className="text-gray-600 mb-1">{t('catDetails.gender')}</p>
-                    <p className="text-gray-900">{optionLabel('catDetails.genderOptions', selectedCat.gender)}</p>
+                    <p className="text-gray-900">{optionLabel('catDetails.genderOptions', mainInfo.gender)}</p>
                 </div>
                 <div>
                     <p className="text-gray-600 mb-1">{t('catDetails.color')}</p>
-                    <p className="text-gray-900">{formatOptionValue(selectedCat.coatColor)}</p>
+                    <p className="text-gray-900">{formatOptionValue(mainInfo.coatColor)}</p>
                 </div>
                 <div>
                     <p className="text-gray-600 mb-1">{t('catDetails.furLength')}</p>
-                    <p className="text-gray-900">{optionLabel('catDetails.furLengthOptions', selectedCat.coatLength)}</p>
+                    <p className="text-gray-900">{optionLabel('catDetails.furLengthOptions', mainInfo.coatLength)}</p>
                 </div>
                 <div>
                     <p className="text-gray-600 mb-1">{t('catDetails.location')}</p>
-                    <p className="text-gray-900">{selectedCat.location}</p>
+                    <p className="text-gray-900">{mainInfo.location}</p>
                 </div>
                 <div>
                     <p className="text-gray-600 mb-1">{t('catDetails.chipNumber')}</p>
-                    <p className="text-gray-900">{selectedCat.microchip}</p>
+                    <p className="text-gray-900">{mainInfo.microchip}</p>
                 </div>
             </div>
 
@@ -58,7 +57,7 @@ const CatFosterMainInfo: React.FC<{
                     <Label htmlFor="timeInCare">{t('catDetails.timeInCare')}</Label>
                     <Input
                         id="timeInCare"
-                        value={selectedCat.fosterStayDuration || ''}
+                        value={mainInfo.fosterStayDuration || ''}
                         onChange={(e) => setValue('fosterStayDuration', e.target.value)}
                         placeholder={t('catDetails.timeInCarePlaceholder')}
                     />
@@ -68,7 +67,7 @@ const CatFosterMainInfo: React.FC<{
                     <Label htmlFor="chronicIllness">{t('catDetails.chronicIllness')}</Label>
                     <Input
                         id="chronicIllness"
-                        value={selectedCat.chronicConditions || ''}
+                        value={mainInfo.chronicConditions || ''}
                         onChange={(e) => setValue('chronicConditions', e.target.value)}
                         placeholder={t('catDetails.chronicIllnessPlaceholder')}
                     />
@@ -78,7 +77,7 @@ const CatFosterMainInfo: React.FC<{
                     <Label htmlFor="notes">{t('catDetails.notes')}</Label>
                     <Textarea
                         id="notes"
-                        value={selectedCat.additionalNotes || ''}
+                        value={mainInfo.additionalNotes || ''}
                         onChange={(e) => setValue('additionalNotes', e.target.value)}
                         rows={2}
                         placeholder={t('catDetails.notesPlaceholder')}
@@ -90,7 +89,7 @@ const CatFosterMainInfo: React.FC<{
                     <Label htmlFor="rescueStory">{t('catDetails.rescueStory')}</Label>
                     <Textarea
                         id="rescueStory"
-                        value={selectedCat.rescueStory || ''}
+                        value={mainInfo.rescueStory || ''}
                         onChange={(e) => setValue('rescueStory', e.target.value)}
                         rows={3}
                         placeholder={t('catDetails.rescueStoryPlaceholder')}

@@ -3,18 +3,17 @@ import { Input } from '@components/ui/input.tsx';
 import { Label } from '@components/ui/label.tsx';
 import { Textarea } from '@components/ui/textarea.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
-import type { AdminProfile } from '@interfaces/admin-profile.ts';
 import React, { useRef } from 'react';
 
+type ListingKey = 'listingTitle' | 'listingDescription';
+
 const CatBlogPost: React.FC<{
-    selectedCat: AdminProfile;
-    setSelectedCat: React.Dispatch<React.SetStateAction<AdminProfile | null>>;
-}> = ({ selectedCat, setSelectedCat }) => {
+    listingTitle: string;
+    listingDescription: string;
+    setValue: (key: ListingKey, value: string) => void;
+}> = ({ listingTitle, listingDescription, setValue }) => {
     const { t } = useTranslation();
     const descriptionRef = useRef<HTMLTextAreaElement>(null);
-    const setValue = <K extends keyof AdminProfile>(key: K, value: AdminProfile[K]) => {
-        setSelectedCat({ ...selectedCat, [key]: value });
-    };
 
     // Insert emoji at cursor position
     const insertEmoji = (emoji: string) => {
@@ -25,7 +24,7 @@ const CatBlogPost: React.FC<{
 
         const start = textarea.selectionStart;
         const end = textarea.selectionEnd;
-        const text = selectedCat.listingDescription || '';
+        const text = listingDescription || '';
         const newText = text.substring(0, start) + emoji + text.substring(end);
 
         setValue('listingDescription', newText);
@@ -45,7 +44,7 @@ const CatBlogPost: React.FC<{
                     <Label htmlFor="title">{t('catDetails.listingTitle')}</Label>
                     <Input
                         id="title"
-                        value={selectedCat.listingTitle || ''}
+                        value={listingTitle || ''}
                         onChange={(e) => setValue('listingTitle', e.target.value)}
                         placeholder={t('catDetails.listingTitlePlaceholder')}
                     />
@@ -55,7 +54,7 @@ const CatBlogPost: React.FC<{
                     <Textarea
                         id="listingDescription"
                         ref={descriptionRef}
-                        value={selectedCat.listingDescription || ''}
+                        value={listingDescription || ''}
                         onChange={(e) => {
                             setValue('listingDescription', e.target.value);
                         }}

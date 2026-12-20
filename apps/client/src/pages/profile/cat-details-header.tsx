@@ -1,5 +1,5 @@
 import { useTranslation } from '@hooks/use-translation.tsx';
-import type { AdminProfile } from '@interfaces/admin-profile.ts';
+import type { ImageDto } from '@interfaces/profile.ts';
 import { formatOptionValue, getCategoryKey } from '@utils/profile-utils.ts';
 import React from 'react';
 
@@ -13,10 +13,19 @@ const careStatusStyle: Record<string, string> = {
     RAVI_POOLELI: 'bg-amber-50 text-amber-800 border-amber-200',
 };
 
-const CatDetailsHeader: React.FC<{ selectedCat: AdminProfile }> = ({ selectedCat }) => {
+/** What the header shows; both the user Profile and the AdminProfile can fill it. */
+export interface CatHeaderInfo {
+    name: string;
+    rankNr: string;
+    status: string;
+    birthDate: Date | string | null;
+    images: ImageDto[];
+}
+
+const CatDetailsHeader: React.FC<{ cat: CatHeaderInfo }> = ({ cat }) => {
     const { t } = useTranslation();
-    const profileImage = selectedCat.images ? selectedCat.images.find((img) => img.type === 'profile') : null;
-    const categoryKey = getCategoryKey(selectedCat.birthDate);
+    const profileImage = cat.images ? cat.images.find((img) => img.type === 'profile') : null;
+    const categoryKey = getCategoryKey(cat.birthDate);
 
     return (
         <div className="bg-white rounded-xl border border-gray-200 p-6">
@@ -25,15 +34,15 @@ const CatDetailsHeader: React.FC<{ selectedCat: AdminProfile }> = ({ selectedCat
                     {/* Profile image */}
                     <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-gradient-to-br from-teal-50 to-emerald-100 flex items-center justify-center shrink-0">
                         {profileImage ? (
-                            <img src={profileImage.data} alt={selectedCat.name} className="w-full h-full object-cover" />
+                            <img src={profileImage.data} alt={cat.name} className="w-full h-full object-cover" />
                         ) : (
                             <span className="text-4xl">🐱</span>
                         )}
                     </div>
                     <div className="flex-1">
-                        <h1 className="text-2xl font-semibold text-gray-900 mb-2">{selectedCat.name}</h1>
+                        <h1 className="text-2xl font-semibold text-gray-900 mb-2">{cat.name}</h1>
                         <p className="text-sm text-gray-600 mb-3">
-                            {t('catDetails.rescueId')}: {selectedCat.rankNr}
+                            {t('catDetails.rescueId')}: {cat.rankNr}
                         </p>
                         <div className="flex flex-wrap items-center gap-2">
                             {categoryKey && (
@@ -41,13 +50,13 @@ const CatDetailsHeader: React.FC<{ selectedCat: AdminProfile }> = ({ selectedCat
                                     {t('catDetails.category')}: {t(categoryKey)}
                                 </span>
                             )}
-                            {selectedCat.status && (
+                            {cat.status && (
                                 <span
-                                    className={`text-sm px-2.5 py-1 rounded-full border ${careStatusStyle[selectedCat.status] ?? 'bg-gray-50 text-gray-700 border-gray-200'}`}
+                                    className={`text-sm px-2.5 py-1 rounded-full border ${careStatusStyle[cat.status] ?? 'bg-gray-50 text-gray-700 border-gray-200'}`}
                                 >
-                                    {careStatusOptions.includes(selectedCat.status)
-                                        ? t(`catDetails.careStatusOptions.${selectedCat.status}`)
-                                        : formatOptionValue(selectedCat.status)}
+                                    {careStatusOptions.includes(cat.status)
+                                        ? t(`catDetails.careStatusOptions.${cat.status}`)
+                                        : formatOptionValue(cat.status)}
                                 </span>
                             )}
                         </div>

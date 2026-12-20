@@ -1,4 +1,4 @@
-import type { AdminProfile } from '@interfaces/admin-profile.ts';
+import type { Profile } from '@interfaces/profile.ts';
 import { useAlert } from '@context/alert-context.tsx';
 import React, { useState, useEffect } from 'react';
 import { AnimalSummary } from '@interfaces/animal-summary.ts';
@@ -9,7 +9,7 @@ import { useTranslation } from '@hooks/use-translation.tsx';
 
 interface TabProps {
     cats: AnimalSummary[];
-    onCatLoaded: (cat: AdminProfile | null) => void;
+    onCatLoaded: (cat: Profile | null) => void;
     hasUnsavedChanges: boolean;
 }
 
@@ -58,7 +58,7 @@ const ProfileTab: React.FC<TabProps> = ({ cats, onCatLoaded, hasUnsavedChanges }
 
         const loadCat = async () => {
             try {
-                const catProfile = await animalsApi.getAnimal(activeTab);
+                const catProfile = await animalsApi.getProfile(activeTab);
                 onCatLoaded(catProfile);
             } catch (error) {
                 console.error('Error loading cat profiles:', error);

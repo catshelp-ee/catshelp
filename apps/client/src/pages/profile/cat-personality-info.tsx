@@ -3,7 +3,7 @@ import { Label } from '@components/ui/label.tsx';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select.tsx';
 import { Textarea } from '@components/ui/textarea.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
-import type { AdminProfile, PersonalityFlag } from '@interfaces/admin-profile.ts';
+import type { PersonalityFlag, PersonalityOption } from '@interfaces/admin-profile.ts';
 import React from 'react';
 
 const personalityOptions: PersonalityFlag[] = [
@@ -40,14 +40,18 @@ const kidCompatibilityOptions = ['GOOD', 'NEUTRAL', 'SUSPICIOUS', 'NOT_SUITABLE'
 
 const indoorOutdoorOptions = ['INDOOR', 'OUTDOOR', 'BOTH'];
 
-const CatPersonalityInfo: React.FC<{
-    selectedCat: AdminProfile;
-    setSelectedCat: React.Dispatch<React.SetStateAction<AdminProfile | null>>;
-}> = ({ selectedCat, setSelectedCat }) => {
-    const { t } = useTranslation();
-    const setValue = <K extends keyof AdminProfile>(key: K, value: AdminProfile[K]) => {
-        setSelectedCat({ ...selectedCat, [key]: value });
+/** The fields this section edits; the page decides where each one is stored. */
+export type PersonalityValues = Record<PersonalityFlag, boolean> &
+    Record<PersonalityOption, string> & {
+        description: string;
+        specialRequirementsForNewFamily: string;
     };
+
+const CatPersonalityInfo: React.FC<{
+    personality: PersonalityValues;
+    setValue: <K extends keyof PersonalityValues>(key: K, value: PersonalityValues[K]) => void;
+}> = ({ personality, setValue }) => {
+    const { t } = useTranslation();
     return (
         <div className="bg-white rounded-xl border border-gray-200 p-6">
             <h2 className="text-lg font-semibold text-gray-900 mb-4">{t('catDetails.personalityAndCompatibility')}</h2>
@@ -60,7 +64,7 @@ const CatPersonalityInfo: React.FC<{
                         {personalityOptions.map((key) => (
                             <label key={key} className="flex items-center gap-2 p-2 rounded-sm hover:bg-gray-50 cursor-pointer">
                                 <Checkbox
-                                    checked={selectedCat[key]}
+                                    checked={personality[key]}
                                     onCheckedChange={(value) => {
                                         setValue(key, value === true);
                                     }}
@@ -77,7 +81,7 @@ const CatPersonalityInfo: React.FC<{
                         {likesOptions.map((key) => (
                             <label key={key} className="flex items-center gap-2 p-2 rounded hover:bg-gray-50 cursor-pointer">
                                 <Checkbox
-                                    checked={selectedCat[key]}
+                                    checked={personality[key]}
                                     onCheckedChange={(value) => {
                                         setValue(key, value === true);
                                     }}
@@ -94,7 +98,7 @@ const CatPersonalityInfo: React.FC<{
                         {habitsOptions.map((key) => (
                             <label key={key} className="flex items-center gap-2 p-2 rounded hover:bg-gray-50 cursor-pointer">
                                 <Checkbox
-                                    checked={selectedCat[key]}
+                                    checked={personality[key]}
                                     onCheckedChange={(value) => {
                                         setValue(key, value === true);
                                     }}
@@ -108,7 +112,7 @@ const CatPersonalityInfo: React.FC<{
                     <Label htmlFor="dailyDescription">{t('catDetails.dailyDescription')}</Label>
                     <Textarea
                         id="dailyDescription"
-                        value={selectedCat.description || ''}
+                        value={personality.description || ''}
                         onChange={(e) => {
                             setValue('description', e.target.value);
                         }}
@@ -120,7 +124,7 @@ const CatPersonalityInfo: React.FC<{
 
                 <div>
                     <Label htmlFor="attitudeTowardsCats">{t('catDetails.catCompatibilityOptions.title')}</Label>
-                    <Select value={selectedCat.attitudeTowardsCats || ''} onValueChange={(value) => setValue('attitudeTowardsCats', value)}>
+                    <Select value={personality.attitudeTowardsCats || ''} onValueChange={(value) => setValue('attitudeTowardsCats', value)}>
                         <SelectTrigger id="attitudeTowardsCats">
                             <SelectValue placeholder={t('selectOption')} />
                         </SelectTrigger>
@@ -136,7 +140,7 @@ const CatPersonalityInfo: React.FC<{
 
                 <div>
                     <Label htmlFor="attitudeTowardsDogs">{t('catDetails.dogCompatibilityOptions.title')}</Label>
-                    <Select value={selectedCat.attitudeTowardsDogs || ''} onValueChange={(value) => setValue('attitudeTowardsDogs', value)}>
+                    <Select value={personality.attitudeTowardsDogs || ''} onValueChange={(value) => setValue('attitudeTowardsDogs', value)}>
                         <SelectTrigger id="attitudeTowardsDogs">
                             <SelectValue placeholder={t('selectOption')} />
                         </SelectTrigger>
@@ -153,7 +157,7 @@ const CatPersonalityInfo: React.FC<{
                 <div>
                     <Label htmlFor="attitudeTowardsChildren">{t('catDetails.kidCompatibilityOptions.title')}</Label>
                     <Select
-                        value={selectedCat.attitudeTowardsChildren || ''}
+                        value={personality.attitudeTowardsChildren || ''}
                         onValueChange={(value) => setValue('attitudeTowardsChildren', value)}
                     >
                         <SelectTrigger id="attitudeTowardsChildren">
@@ -172,7 +176,7 @@ const CatPersonalityInfo: React.FC<{
                 <div>
                     <Label htmlFor="suitabilityForIndoorOrOutdoor">{t('catDetails.indoorOutdoorOptions.title')}</Label>
                     <Select
-                        value={selectedCat.suitabilityForIndoorOrOutdoor || ''}
+                        value={personality.suitabilityForIndoorOrOutdoor || ''}
                         onValueChange={(value) => setValue('suitabilityForIndoorOrOutdoor', value)}
                     >
                         <SelectTrigger id="suitabilityForIndoorOrOutdoor">
@@ -193,7 +197,7 @@ const CatPersonalityInfo: React.FC<{
 
                     <Textarea
                         id="specialRequirements"
-                        value={selectedCat.specialRequirementsForNewFamily || ''}
+                        value={personality.specialRequirementsForNewFamily || ''}
                         onChange={(e) => {
                             setValue('specialRequirementsForNewFamily', e.target.value);
                         }}

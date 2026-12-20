@@ -1,4 +1,3 @@
-import type { AdminProfile } from '@interfaces/admin-profile.ts';
 import { useAlert } from '@context/alert-context.tsx';
 import { useIsMobile } from '@context/is-mobile-context.tsx';
 import { observer } from 'mobx-react-lite';
@@ -9,22 +8,23 @@ import ProfileTabs from './profile-tabs.tsx';
 import AuthStore from '@stores/AuthStore.ts';
 import { usersApi } from '@api/users.service.ts';
 import { AnimalSummary } from '@interfaces/animal-summary.ts';
+import type { Profile } from '@interfaces/profile.ts';
 
 const CatProfile: React.FC = () => {
     const { showAlert } = useAlert();
     const [cats, setCats] = useState<AnimalSummary[]>([]);
-    const [selectedCat, setSelectedCat] = useState<AdminProfile | null>(null);
+    const [selectedCat, setSelectedCat] = useState<Profile | null>(null);
     const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
     const isMobile = useIsMobile();
 
     // A loaded or just saved cat has nothing unsaved.
-    const handleCatLoaded = useCallback((cat: AdminProfile | null) => {
+    const handleCatLoaded = useCallback((cat: Profile | null) => {
         setSelectedCat(cat);
         setHasUnsavedChanges(false);
     }, []);
 
     // Every edit goes through here, so an edit marks the cat as having unsaved changes.
-    const handleCatChange: React.Dispatch<React.SetStateAction<AdminProfile | null>> = useCallback((cat) => {
+    const handleCatChange: React.Dispatch<React.SetStateAction<Profile | null>> = useCallback((cat) => {
         setSelectedCat(cat);
         setHasUnsavedChanges(true);
     }, []);
@@ -58,7 +58,6 @@ const CatProfile: React.FC = () => {
                         <CatDetails
                             selectedCat={selectedCat}
                             setSelectedCat={handleCatChange}
-                            isAdmin={false}
                             hasUnsavedChanges={hasUnsavedChanges}
                             onSaved={handleCatLoaded}
                         />

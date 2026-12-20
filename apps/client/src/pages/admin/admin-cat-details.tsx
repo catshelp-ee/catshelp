@@ -1,6 +1,5 @@
 import type { AdminProfile } from '@interfaces/admin-profile.ts';
 import CatDetails from '@pages/profile/cat-details.tsx';
-import { isProfileDirty } from '@utils/profile-utils.ts';
 import React, { useState } from 'react';
 
 
@@ -8,17 +7,18 @@ const AdminCatDetails: React.FC<{
     selectedCat: AdminProfile,
     setSelectedCat: React.Dispatch<React.SetStateAction<AdminProfile | null>>
 }> = ({ selectedCat, setSelectedCat }) => {
-    // Last saved/loaded state of the cat, used to detect unsaved edits.
-    const [savedCat, setSavedCat] = useState<AdminProfile | null>(selectedCat);
+    // Starts false: the parent remounts this per cat (key), so a newly opened cat has nothing unsaved.
+    const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
-    // A different cat was opened: take it as the new saved state.
-    if (selectedCat && selectedCat.animalId !== savedCat?.animalId) {
-        setSavedCat(selectedCat);
-    }
+    // Every edit goes through here, so an edit marks the cat as having unsaved changes.
+    const handleCatChange: React.Dispatch<React.SetStateAction<AdminProfile | null>> = (cat) => {
+        setSelectedCat(cat);
+        setHasUnsavedChanges(true);
+    };
 
     const handleSaved = (cat: AdminProfile) => {
         setSelectedCat(cat);
-        setSavedCat(cat);
+        setHasUnsavedChanges(false);
     };
 
     return (
@@ -26,8 +26,8 @@ const AdminCatDetails: React.FC<{
             {selectedCat && (
                 <CatDetails
                     selectedCat={selectedCat}
-                    setSelectedCat={setSelectedCat}
-                    isDirty={isProfileDirty(selectedCat, savedCat)}
+                    setSelectedCat={handleCatChange}
+                    hasUnsavedChanges={hasUnsavedChanges}
                     onSaved={handleSaved}
                 />
             )}

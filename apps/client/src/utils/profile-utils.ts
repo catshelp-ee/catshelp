@@ -98,16 +98,3 @@ export const toProfileDto = (cat: AdminProfile): Profile => ({
 
 /** Readable form of a stored option value: the server keeps them UPPER_SNAKE (HALL_VALGEGA -> HALL VALGEGA). */
 export const formatOptionValue = (value: string | null | undefined): string => (value ?? '').replace(/_/g, ' ');
-
-/** Compares two profiles. Images are compared by reference: they hold large base64 strings. */
-export const isProfileDirty = (current: AdminProfile | null, saved: AdminProfile | null): boolean => {
-    if (!current || !saved || current === saved) {
-        return false;
-    }
-    const { images: currentImages, ...currentRest } = current;
-    const { images: savedImages, ...savedRest } = saved;
-    if (currentImages.length !== savedImages.length || currentImages.some((img, i) => img !== savedImages[i])) {
-        return true;
-    }
-    return JSON.stringify(currentRest) !== JSON.stringify(savedRest);
-};

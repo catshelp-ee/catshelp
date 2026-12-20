@@ -2,10 +2,9 @@ import type { AdminProfile } from '@interfaces/admin-profile.ts';
 import { useAlert } from '@context/alert-context.tsx';
 import { useIsMobile } from '@context/is-mobile-context.tsx';
 import { observer } from 'mobx-react-lite';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 
 import CatDetails from './cat-details.tsx';
-import { isProfileDirty } from '@utils/profile-utils.ts';
 import ProfileTabs from './profile-tabs.tsx';
 import AuthStore from '@stores/AuthStore.ts';
 import { usersApi } from '@api/users.service.ts';
@@ -15,14 +14,19 @@ const CatProfile: React.FC = () => {
     const { showAlert } = useAlert();
     const [cats, setCats] = useState<AnimalSummary[]>([]);
     const [selectedCat, setSelectedCat] = useState<AdminProfile | null>(null);
-    // Last saved/loaded state of the selected cat, used to detect unsaved edits.
-    const [savedCat, setSavedCat] = useState<AdminProfile | null>(null);
+    const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
     const isMobile = useIsMobile();
-    const isDirty = useMemo(() => isProfileDirty(selectedCat, savedCat), [selectedCat, savedCat]);
 
+    // A loaded or just saved cat has nothing unsaved.
     const handleCatLoaded = useCallback((cat: AdminProfile | null) => {
         setSelectedCat(cat);
-        setSavedCat(cat);
+        setHasUnsavedChanges(false);
+    }, []);
+
+    // Every edit goes through here, so an edit marks the cat as having unsaved changes.
+    const handleCatChange: React.Dispatch<React.SetStateAction<AdminProfile | null>> = useCallback((cat) => {
+        setSelectedCat(cat);
+        setHasUnsavedChanges(true);
     }, []);
     const { user } = AuthStore;
 
@@ -49,12 +53,12 @@ const CatProfile: React.FC = () => {
         <div className="space-y-6">
             {cats.length !== 0 && (
                 <>
-                    <ProfileTabs cats={cats} onCatLoaded={handleCatLoaded} isDirty={isDirty} />
+                    <ProfileTabs cats={cats} onCatLoaded={handleCatLoaded} hasUnsavedChanges={hasUnsavedChanges} />
                     {selectedCat && (
                         <CatDetails
                             selectedCat={selectedCat}
-                            setSelectedCat={setSelectedCat}
-                            isDirty={isDirty}
+                            setSelectedCat={handleCatChange}
+                            hasUnsavedChanges={hasUnsavedChanges}
                             onSaved={handleCatLoaded}
                         />
                     )}

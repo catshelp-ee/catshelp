@@ -10,15 +10,15 @@ import React, { useState } from 'react';
 const CatDetails: React.FC<{
     selectedCat: AdminProfile;
     setSelectedCat: React.Dispatch<React.SetStateAction<AdminProfile | null>>;
-    isDirty: boolean;
+    hasUnsavedChanges: boolean;
     onSaved: (cat: AdminProfile) => void;
-}> = ({ selectedCat, isDirty, onSaved }) => {
+}> = ({ selectedCat, hasUnsavedChanges, onSaved }) => {
     const { t } = useTranslation();
     const { showAlert } = useAlert();
     const [isSaving, setIsSaving] = useState(false);
 
     const handleSave = async () => {
-        if (!isDirty || isSaving) {
+        if (!hasUnsavedChanges || isSaving) {
             return;
         }
         setIsSaving(true);
@@ -40,7 +40,7 @@ const CatDetails: React.FC<{
 
                     <div className="sticky bottom-20 lg:bottom-6 z-10">
                         <div className="bg-white rounded-xl border border-gray-200 shadow-lg p-4">
-                            <Button onClick={handleSave} disabled={!isDirty || isSaving} className="w-full bg-emerald-600 hover:bg-emerald-700" size="lg">
+                            <Button onClick={handleSave} disabled={!hasUnsavedChanges || isSaving} className="w-full bg-emerald-600 hover:bg-emerald-700" size="lg">
                                 <Save className="w-4 h-4 mr-2" />
                                 {t('saveAndUpdate')}
                             </Button>

@@ -10,10 +10,10 @@ import { useTranslation } from '@hooks/use-translation.tsx';
 interface TabProps {
     cats: AnimalSummary[];
     onCatLoaded: (cat: AdminProfile | null) => void;
-    isDirty: boolean;
+    hasUnsavedChanges: boolean;
 }
 
-const ProfileTab: React.FC<TabProps> = ({ cats, onCatLoaded, isDirty }) => {
+const ProfileTab: React.FC<TabProps> = ({ cats, onCatLoaded, hasUnsavedChanges }) => {
     const { t } = useTranslation();
     const getTabFromURL = () => {
         const params = new URLSearchParams(window.location.search);
@@ -41,7 +41,7 @@ const ProfileTab: React.FC<TabProps> = ({ cats, onCatLoaded, isDirty }) => {
         if (Number(catId) === activeTab) {
             return;
         }
-        if (isDirty && !window.confirm(t('catDetails.unsavedChanges'))) {
+        if (hasUnsavedChanges && !window.confirm(t('catDetails.unsavedChanges'))) {
             return;
         }
         setActiveTab(Number(catId));

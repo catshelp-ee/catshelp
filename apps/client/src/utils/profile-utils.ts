@@ -22,8 +22,6 @@ export const toProfileDto = (cat: AdminProfile): Profile => ({
         locationType: cat.locationType,
         town: cat.town,
         fosterHomeName: cat.fosterHomeName,
-        contractSigned: cat.contractSigned,
-        indoorCat: cat.indoorCat,
         birthDate: cat.birthDate,
         gender: cat.gender,
         coatColor: cat.coatColor,
@@ -95,6 +93,3 @@ export const toProfileDto = (cat: AdminProfile): Profile => ({
         description: '',
     },
 });
-
-/** Readable form of a stored option value: the server keeps them UPPER_SNAKE (HALL_VALGEGA -> HALL VALGEGA). */
-export const formatOptionValue = (value: string | null | undefined): string => (value ?? '').replace(/_/g, ' ');

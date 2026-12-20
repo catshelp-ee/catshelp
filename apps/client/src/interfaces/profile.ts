@@ -21,8 +21,6 @@ interface MainInfoDto {
     locationType: string;
     town: string;
     fosterHomeName: string;
-    contractSigned: boolean | null;
-    indoorCat: boolean | null;
     birthDate: Date | string | null;
     gender: string;
     coatColor: string;

@@ -63,8 +63,6 @@ export interface AdminProfile extends Record<PersonalityFlag, boolean>, Record<P
     town: string;
     /** Read-only: not saved by the profile update. */
     fosterHomeName: string;
-    contractSigned: boolean | null;
-    indoorCat: boolean | null;
 
     // Basic info
     birthDate: Date | string | null;

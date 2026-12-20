@@ -103,3 +103,6 @@ export const toProfileDto = (cat: AdminProfile): Profile => ({
         description: '',
     },
 });
+
+/** Readable form of a stored option value: the server keeps them UPPER_SNAKE (HALL_VALGEGA -> HALL VALGEGA). */
+export const formatOptionValue = (value: string | null | undefined): string => (value ?? '').replace(/_/g, ' ');

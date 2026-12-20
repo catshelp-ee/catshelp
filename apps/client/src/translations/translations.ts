@@ -247,6 +247,7 @@ export const translations = {
         rescueStoryPlaceholder: { et: 'Kirjelda, kuidas kass meie MTÜ hoole alla sattus', en: 'Describe how the cat came under our NGO\'s care', ru: 'Опишите, как кошка попала под опеку нашей НКО' },
         name: { et: 'Kassi nimi', en: 'Cat name', ru: 'Имя кошки' },
         rankNr: { et: 'Reg. number', en: 'Reg. number', ru: 'Рег. номер' },
+        datesAndHistory: { et: 'Kuupäevad ja asukoht', en: 'Dates and location', ru: 'Даты и местоположение' },
         chipRegisteredWithUs: { et: 'Kiip LLR-is MTÜ nimel', en: 'Chip registered to the NGO', ru: 'Чип зарегистрирован на НКО' },
         under1Year: { et: 'Alla 1-aastased', en: 'Under 1 year', ru: 'Младше 1 года' },
         over1Year: { et: 'Üle 1-aastased', en: 'Over 1 year', ru: 'Старше 1 года' },
@@ -286,6 +287,14 @@ export const translations = {
         },
         none: { et: '— Tühi —', en: '— None —', ru: '— Пусто —' },
         imageLink: { et: 'Pilt (link)', en: 'Photo (link)', ru: 'Фото (ссылка)' },
+        catRoomArrivalDate: { et: 'Kassituppa saabumise kuupäev', en: 'Cat room arrival date', ru: 'Дата прибытия в кошачью комнату' },
+        adoptionDate: { et: 'Koju saamise kuupäev', en: 'Adoption date', ru: 'Дата усыновления' },
+        findLocation: { et: 'Leidmiskoht', en: 'Place found', ru: 'Место находки' },
+        findLocationPlaceholder: { et: 'Linn / piirkond', en: 'Town / region', ru: 'Город / регион' },
+        findLocationDetails: { et: 'Leidmiskoha täpsustus', en: 'Place found details', ru: 'Уточнение места находки' },
+        findLocationDetailsPlaceholder: { et: 'Täpsem kirjeldus', en: 'More detailed description', ru: 'Более подробное описание' },
+        lastOnFacebook: { et: 'Viimati FB-s', en: 'Last on Facebook', ru: 'Последний раз в FB' },
+        lastOnWebsite: { et: 'Viimati kodulehel', en: 'Last on website', ru: 'Последний раз на сайте' },
 
         habitsOptions: {
             title: {

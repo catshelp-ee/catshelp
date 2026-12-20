@@ -1,7 +1,7 @@
 import type { ImageDto } from './profile.ts';
 
 /** Personality yes/no traits (checkboxes). */
-export type PersonalityFlag =
+type PersonalityFlag =
     // Personality traits
     | 'bold'
     | 'shy'
@@ -38,7 +38,7 @@ export type PersonalityFlag =
     | 'trusting';
 
 /** Personality fields with one selected option (UPPER_SNAKE_CASE value). */
-export type PersonalityOption = 'attitudeTowardsCats' | 'attitudeTowardsDogs' | 'attitudeTowardsChildren' | 'suitabilityForIndoorOrOutdoor';
+type PersonalityOption = 'attitudeTowardsCats' | 'attitudeTowardsDogs' | 'attitudeTowardsChildren' | 'suitabilityForIndoorOrOutdoor';
 
 /**
  * Everything about one cat that the profile page shows and edits, in one flat object.

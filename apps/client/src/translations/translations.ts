@@ -245,14 +245,38 @@ export const translations = {
         notesPlaceholder: { et: 'Täiendavad märkmed', en: 'Additional notes', ru: 'Дополнительные заметки' },
         rescueStory: { et: 'Päästmise lugu', en: 'Rescue story', ru: 'История спасения' },
         rescueStoryPlaceholder: { et: 'Kirjelda, kuidas kass meie MTÜ hoole alla sattus', en: 'Describe how the cat came under our NGO\'s care', ru: 'Опишите, как кошка попала под опеку нашей НКО' },
+        name: { et: 'Kassi nimi', en: 'Cat name', ru: 'Имя кошки' },
+        rankNr: { et: 'Reg. number', en: 'Reg. number', ru: 'Рег. номер' },
+        chipRegisteredWithUs: { et: 'Kiip LLR-is MTÜ nimel', en: 'Chip registered to the NGO', ru: 'Чип зарегистрирован на НКО' },
         under1Year: { et: 'Alla 1-aastased', en: 'Under 1 year', ru: 'Младше 1 года' },
         over1Year: { et: 'Üle 1-aastased', en: 'Over 1 year', ru: 'Старше 1 года' },
+        yes: { et: 'Jah', en: 'Yes', ru: 'Да' },
+        no: { et: 'Ei', en: 'No', ru: 'Нет' },
         saved: { et: 'Valmis! Muudatused salvestatud.', en: 'Done! Changes saved.', ru: 'Готово! Изменения сохранены.' },
         unsavedChanges: {
             et: 'Salvestamata muudatused lähevad kaotsi. Kas avada teine profiil?',
             en: 'Unsaved changes will be lost. Open another profile?',
             ru: 'Несохранённые изменения будут потеряны. Открыть другой профиль?',
         },
+        genderOptions: {
+            ISANE: { et: 'Isane', en: 'Male', ru: 'Самец' },
+            EMANE: { et: 'Emane', en: 'Female', ru: 'Самка' },
+        },
+        furLengthOptions: {
+            LÜHIKARVALINE: { et: 'Lühike', en: 'Short', ru: 'Короткая' },
+            POOLPIKK_KARV: { et: 'Poolpikk', en: 'Medium', ru: 'Средняя' },
+            PIKAKARVALINE: { et: 'Pikk', en: 'Long', ru: 'Длинная' },
+        },
+        locationType: { et: 'Asukoha tüüp', en: 'Location type', ru: 'Тип местоположения' },
+        locationTypeOptions: {
+            HOIUKODU: { et: 'Hoiukodu', en: 'Foster home', ru: 'Временный дом' },
+            KASSITUBA: { et: 'Kassituba', en: 'Cat room', ru: 'Кошачья комната' },
+            ÕUES: { et: 'Õues', en: 'Outdoors', ru: 'На улице' },
+        },
+        town: { et: 'Asukoht (linn/piirkond)', en: 'Location (town/region)', ru: 'Местоположение (город/регион)' },
+        townPlaceholder: { et: 'Nt Klooga, Harjumaa', en: 'E.g. Klooga, Harjumaa', ru: 'Напр. Клоога, Харьюмаа' },
+        fosterHomeName: { et: 'Hoiukodu nimi', en: 'Foster home', ru: 'Временный дом' },
+        careStatus: { et: 'Bron / ravi', en: 'Reservation / treatment', ru: 'Бронь / лечение' },
         careStatusOptions: {
             HOIUKODUS: { et: 'Hoiukodus', en: 'In foster home', ru: 'Во временном доме' },
             KLIINIKUS: { et: 'Kliinikus', en: 'At the clinic', ru: 'В клинике' },
@@ -260,6 +284,8 @@ export const translations = {
             PÄRISKODUS: { et: 'Päriskodus', en: 'Adopted', ru: 'В постоянном доме' },
             RAVI_POOLELI: { et: 'Ravi pooleli', en: 'Treatment ongoing', ru: 'Лечение продолжается' },
         },
+        none: { et: '— Tühi —', en: '— None —', ru: '— Пусто —' },
+        imageLink: { et: 'Pilt (link)', en: 'Photo (link)', ru: 'Фото (ссылка)' },
 
         habitsOptions: {
             title: {

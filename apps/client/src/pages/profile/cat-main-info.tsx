@@ -1,4 +1,4 @@
-import type { AdminProfile } from '@interfaces/admin-profile.ts';
+import type { Profile } from '@interfaces/profile.ts';
 import React from 'react';
 
 import CatBaseInfo from './cat-base-info.tsx';
@@ -6,16 +6,16 @@ import type { CatSectionProps } from './form-fields.tsx';
 
 /** The "Põhiandmed" card: base info, dates & location, and health info sections. */
 const CatMainInfo: React.FC<{
-    selectedCat: AdminProfile;
-    setSelectedCat: React.Dispatch<React.SetStateAction<AdminProfile | null>>;
+    selectedCat: Profile;
+    setSelectedCat: React.Dispatch<React.SetStateAction<Profile | null>>;
 }> = ({ selectedCat, setSelectedCat }) => {
     const setValue: CatSectionProps['setValue'] = (key, value) => {
-        setSelectedCat({ ...selectedCat, [key]: value });
+        setSelectedCat({ ...selectedCat, mainInfo: { ...selectedCat.mainInfo, [key]: value } });
     };
 
     return (
         <div className="bg-white rounded-xl border border-gray-200 p-6">
-            <CatBaseInfo selectedCat={selectedCat} setValue={setValue} />
+            <CatBaseInfo mainInfo={selectedCat.mainInfo} setValue={setValue} />
         </div>
     );
 };

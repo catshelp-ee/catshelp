@@ -13,7 +13,7 @@ export interface ImageDto {
     type: string;
 }
 
-interface MainInfoDto {
+export interface MainInfoDto {
     name: string;
     rankNr: string;
     status: string;

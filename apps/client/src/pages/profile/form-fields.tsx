@@ -1,7 +1,7 @@
 import { Input } from '@components/ui/input.tsx';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
-import type { AdminProfile } from '@interfaces/admin-profile.ts';
+import type { MainInfoDto } from '@interfaces/profile.ts';
 import { formatDate } from '@utils/date-utils.ts';
 import { formatOptionValue } from '@utils/profile-utils.ts';
 import React from 'react';
@@ -9,10 +9,10 @@ import React from 'react';
 /** Radix Select can't use '' as an item value, so "no value" gets its own sentinel. */
 const NONE = '__none__';
 
-/** Props for a form section that edits fields of the cat. */
+/** Props for a form section that edits fields of the cat's mainInfo. */
 export interface CatSectionProps {
-    selectedCat: AdminProfile;
-    setValue: <K extends keyof AdminProfile>(key: K, value: AdminProfile[K]) => void;
+    mainInfo: MainInfoDto;
+    setValue: <K extends keyof MainInfoDto>(key: K, value: MainInfoDto[K]) => void;
 }
 
 export const Field: React.FC<{ label: string; className?: string; children: React.ReactNode }> = ({ label, className, children }) => (

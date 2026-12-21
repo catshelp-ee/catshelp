@@ -1,12 +1,12 @@
 import { useTranslation } from '@hooks/use-translation.tsx';
-import type { AdminProfile } from '@interfaces/admin-profile.ts';
+import type { Profile } from '@interfaces/profile.ts';
 import { readFileAsDataURL, resizeImage } from '@utils/image-utils.ts';
 import { Star, Trash2, Upload } from 'lucide-react';
 import React, { useState } from 'react';
 
 const CatImages: React.FC<{
-    selectedCat: AdminProfile;
-    setSelectedCat: React.Dispatch<React.SetStateAction<AdminProfile | null>>;
+    selectedCat: Profile;
+    setSelectedCat: React.Dispatch<React.SetStateAction<Profile | null>>;
 }> = ({ selectedCat, setSelectedCat }) => {
     const { t } = useTranslation();
     const [isDragging, setIsDragging] = useState(false);
@@ -64,7 +64,7 @@ const CatImages: React.FC<{
                                         isProfilePic ? 'border-emerald-500 ring-2 ring-emerald-200' : 'border-gray-200 hover:border-gray-300'
                                     }`}
                                 >
-                                    <img src={image.data} alt={`${selectedCat.name} foto ${index + 1}`} className="w-full h-full object-cover" />
+                                    <img src={image.data} alt={`${selectedCat.mainInfo.name} foto ${index + 1}`} className="w-full h-full object-cover" />
                                 </div>
 
                                 {/* Profile pic badge */}

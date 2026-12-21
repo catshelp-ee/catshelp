@@ -245,11 +245,20 @@ export const translations = {
         notesPlaceholder: { et: 'Täiendavad märkmed', en: 'Additional notes', ru: 'Дополнительные заметки' },
         rescueStory: { et: 'Päästmise lugu', en: 'Rescue story', ru: 'История спасения' },
         rescueStoryPlaceholder: { et: 'Kirjelda, kuidas kass meie MTÜ hoole alla sattus', en: 'Describe how the cat came under our NGO\'s care', ru: 'Опишите, как кошка попала под опеку нашей НКО' },
+        under1Year: { et: 'Alla 1-aastased', en: 'Under 1 year', ru: 'Младше 1 года' },
+        over1Year: { et: 'Üle 1-aastased', en: 'Over 1 year', ru: 'Старше 1 года' },
         saved: { et: 'Valmis! Muudatused salvestatud.', en: 'Done! Changes saved.', ru: 'Готово! Изменения сохранены.' },
         unsavedChanges: {
             et: 'Salvestamata muudatused lähevad kaotsi. Kas avada teine profiil?',
             en: 'Unsaved changes will be lost. Open another profile?',
             ru: 'Несохранённые изменения будут потеряны. Открыть другой профиль?',
+        },
+        careStatusOptions: {
+            HOIUKODUS: { et: 'Hoiukodus', en: 'In foster home', ru: 'Во временном доме' },
+            KLIINIKUS: { et: 'Kliinikus', en: 'At the clinic', ru: 'В клинике' },
+            PROOVIKODUS: { et: 'Proovikodus', en: 'In trial home', ru: 'В пробном доме' },
+            PÄRISKODUS: { et: 'Päriskodus', en: 'Adopted', ru: 'В постоянном доме' },
+            RAVI_POOLELI: { et: 'Ravi pooleli', en: 'Treatment ongoing', ru: 'Лечение продолжается' },
         },
 
         habitsOptions: {

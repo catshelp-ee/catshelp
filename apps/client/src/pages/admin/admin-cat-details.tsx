@@ -4,6 +4,7 @@ import { useAlert } from '@context/alert-context.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
 import type { Profile } from '@interfaces/profile.ts';
 import CatBlogPost from '@pages/profile/cat-blog-post.tsx';
+import CatDetailsHeader from '@pages/profile/cat-details-header.tsx';
 import { Save } from 'lucide-react';
 import React, { useState } from 'react';
 
@@ -40,6 +41,7 @@ const AdminCatDetails: React.FC<{
 
     return (
         <div className="space-y-6">
+            <CatDetailsHeader selectedCat={selectedCat} />
             <CatBlogPost selectedCat={selectedCat} setSelectedCat={handleCatChange} />
             <div className="sticky bottom-20 lg:bottom-6 z-10">
                 <div className="bg-white rounded-xl border border-gray-200 shadow-lg p-4">

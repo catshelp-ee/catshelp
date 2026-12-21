@@ -5,6 +5,7 @@ import { useTranslation } from '@hooks/use-translation.tsx';
 import type { Profile } from '@interfaces/profile.ts';
 import CatBlogPost from '@pages/profile/cat-blog-post.tsx';
 import CatDetailsHeader from '@pages/profile/cat-details-header.tsx';
+import CatImages from '@pages/profile/cat-images.tsx';
 import CatMainInfo from '@pages/profile/cat-main-info.tsx';
 import CatPersonalityInfo from '@pages/profile/cat-personality-info.tsx';
 import { Save } from 'lucide-react';
@@ -47,6 +48,7 @@ const AdminCatDetails: React.FC<{
             <CatBlogPost selectedCat={selectedCat} setSelectedCat={handleCatChange} />
             <CatMainInfo selectedCat={selectedCat} setSelectedCat={handleCatChange} />
             <CatPersonalityInfo selectedCat={selectedCat} setSelectedCat={handleCatChange} />
+            <CatImages selectedCat={selectedCat} setSelectedCat={handleCatChange} />
             <div className="sticky bottom-20 lg:bottom-6 z-10">
                 <div className="bg-white rounded-xl border border-gray-200 shadow-lg p-4">
                     <Button onClick={handleSave} disabled={!hasUnsavedChanges || isSaving} className="w-full bg-emerald-600 hover:bg-emerald-700" size="lg">

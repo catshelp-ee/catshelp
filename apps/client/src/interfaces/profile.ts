@@ -1,4 +1,3 @@
-/** The cat profile as the API sends and receives it (nested). The UI works with the flat AdminProfile. */
 export interface Profile {
     animalId: number;
     images: ImageDto[];

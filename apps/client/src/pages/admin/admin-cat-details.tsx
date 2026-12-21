@@ -2,13 +2,13 @@ import { animalsApi } from '@api/animals.service.ts';
 import { Button } from '@components/ui/button.tsx';
 import { useAlert } from '@context/alert-context.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
-import type { AdminProfile } from '@interfaces/admin-profile.ts';
+import type { Profile } from '@interfaces/profile.ts';
 import { Save } from 'lucide-react';
 import React, { useState } from 'react';
 
 const AdminCatDetails: React.FC<{
-    selectedCat: AdminProfile;
-    setSelectedCat: React.Dispatch<React.SetStateAction<AdminProfile | null>>;
+    selectedCat: Profile;
+    setSelectedCat: React.Dispatch<React.SetStateAction<Profile | null>>;
 }> = ({ selectedCat, setSelectedCat }) => {
     const { t } = useTranslation();
     const { showAlert } = useAlert();
@@ -22,7 +22,7 @@ const AdminCatDetails: React.FC<{
         }
         setIsSaving(true);
         try {
-            setSelectedCat(await animalsApi.updateAdminProfile(selectedCat));
+            setSelectedCat(await animalsApi.updateAnimal(selectedCat));
             setHasUnsavedChanges(false);
             showAlert('Success', t('catDetails.saved'));
         } catch {

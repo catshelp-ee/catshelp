@@ -16,22 +16,40 @@ export interface ImageDto {
 interface MainInfoDto {
     name: string;
     rankNr: string;
-    birthDate: Date | null;
-    rescueDate: Date | null;
+    status: string;
+    locationType: string;
+    town: string;
+    fosterHomeName: string;
+    birthDate: Date | string | null;
     gender: string;
     coatColor: string;
     coatLength: string;
-    location: string;
     microchip: string;
-    fosterStayDuration: string;
-    chronicConditions: string;
-    description: string;
-    rescueStory: string;
-    status: string;
     chipRegisteredWithUs: boolean;
-    specialRequirementsForNewFamily: string;
+    imageLink: string;
     additionalNotes: string;
+    rescueDate: Date | string | null;
+    catRoomArrivalDate: string | null;
+    adoptionDate: string | null;
+    location: string;
+    findLocationDetails: string;
+    lastOnFacebook: string | null;
+    lastOnWebsite: string | null;
+    fosterStayDuration: string;
+    rescueStory: string;
+    complexVaccineName: string;
+    complexVaccineDate: string | null;
+    nextComplexVaccineDate: string | null;
+    rabiesVaccineName: string;
+    rabiesVaccineDate: string | null;
+    nextRabiesVaccineDate: string | null;
     spayedOrNeutered: string;
+    dewormingName: string;
+    lastDewormingDate: string | null;
+    chronicConditions: string;
+    otherNotes: string;
+    description: string;
+    specialRequirementsForNewFamily: string;
 }
 
 export interface PersonalityInfoDto {

@@ -656,51 +656,54 @@ const CatImages: React.FC<{
 };
 
 const CatDetails: React.FC<{
-    selectedCat: Profile,
-    setSelectedCat: React.Dispatch<React.SetStateAction<Profile | null>>
-}> = ({
-    selectedCat,
-    setSelectedCat
-}) => {
-        const { t } = useTranslation();
-        const { showAlert } = useAlert();
-        const handleSave = async () => {
-            console.log('Salvestatud kassiprofiil:', selectedCat);
-            if (selectedCat) {
-                await animalsApi.updateAnimal(selectedCat).then(() => {
-                    showAlert('Success', t('saveSuccess'));
-                }).catch((error) => {
-                    showAlert('Error', t('saveError'));
-                })
-            }
-        };
+    selectedAnimal: Profile;
+    setSelectedAnimal: React.Dispatch<React.SetStateAction<Profile | null>>;
+    hasUnsavedChanges: boolean;
+    handleAnimalSave: (cat: Profile) => void;
+}> = ({ selectedAnimal, setSelectedAnimal, hasUnsavedChanges, handleAnimalSave }) => {
+    const { t } = useTranslation();
+    const { showAlert } = useAlert();
+    const [isSaving, setIsSaving] = useState(false);
 
-        return (
-            <> {Object.keys(selectedCat || {}).length > 0 && (
-                <div className='space-y-6'>
-                    <CatDetailsHeader selectedCat={selectedCat} />
+    const handleSave = async () => {
+        if (!hasUnsavedChanges || isSaving) {
+            return;
+        }
+        setIsSaving(true);
+        try {
+            const animal = await animalsApi.updateAnimal(selectedAnimal);
+            handleAnimalSave(animal);
+            showAlert('Success', t('catDetails.saved'));
+        } catch {
+            showAlert('Error', t('saveError'));
+        } finally {
+            setIsSaving(false);
+        }
+    };
 
-                    <CatBlogPost selectedCat={selectedCat} setSelectedCat={setSelectedCat} />
-                    <CatMainInfo selectedCat={selectedCat} setSelectedCat={setSelectedCat} />
-                    <CatPersonalityInfo selectedCat={selectedCat} setSelectedCat={setSelectedCat} />
-                    <CatImages selectedCat={selectedCat} setSelectedCat={setSelectedCat} />
+    return (
+        <>
+            {Object.keys(selectedAnimal || {}).length > 0 && (
+                <div className="space-y-6">
+                    <CatDetailsHeader selectedCat={selectedAnimal} />
+
+                    <CatBlogPost selectedCat={selectedAnimal} setSelectedCat={setSelectedAnimal} />
+                    <CatMainInfo selectedCat={selectedAnimal} setSelectedCat={setSelectedAnimal} />
+                    <CatPersonalityInfo selectedCat={selectedAnimal} setSelectedCat={setSelectedAnimal} />
+                    <CatImages selectedCat={selectedAnimal} setSelectedCat={setSelectedAnimal} />
 
                     <div className="sticky bottom-20 lg:bottom-6 z-10">
                         <div className="bg-white rounded-xl border border-gray-200 shadow-lg p-4">
-                            <Button
-                                onClick={handleSave}
-                                disabled={!selectedCat}
-                                className="w-full"
-                                size="lg"
-                            >
+                            <Button onClick={handleSave} disabled={!hasUnsavedChanges || isSaving} className="w-full bg-emerald-600 hover:bg-emerald-700" size="lg">
                                 <Save className="w-4 h-4 mr-2" />
                                 {t('saveAndUpdate')}
                             </Button>
                         </div>
                     </div>
-                </div>)}
-            </>
-        );
-    };
+                </div>
+            )}
+        </>
+    );
+};
 
 export default CatDetails;

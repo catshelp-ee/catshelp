@@ -32,7 +32,7 @@ const AdminCatProfile: React.FC = () => {
     return (
         <div className={`flex flex-col flex-1`}>
             <div className={`flex flex-col ${isMobile ? 'items-center' : ''}`}>
-                {selectedCat && <AdminCatDetails selectedCat={selectedCat} setSelectedCat={setSelectedCat} />}
+                {selectedCat && <AdminCatDetails key={selectedCat.animalId} selectedCat={selectedCat} setSelectedCat={setSelectedCat} />}
             </div>
         </div>
     );

@@ -245,6 +245,12 @@ export const translations = {
         notesPlaceholder: { et: 'Täiendavad märkmed', en: 'Additional notes', ru: 'Дополнительные заметки' },
         rescueStory: { et: 'Päästmise lugu', en: 'Rescue story', ru: 'История спасения' },
         rescueStoryPlaceholder: { et: 'Kirjelda, kuidas kass meie MTÜ hoole alla sattus', en: 'Describe how the cat came under our NGO\'s care', ru: 'Опишите, как кошка попала под опеку нашей НКО' },
+        saved: { et: 'Valmis! Muudatused salvestatud.', en: 'Done! Changes saved.', ru: 'Готово! Изменения сохранены.' },
+        unsavedChanges: {
+            et: 'Salvestamata muudatused lähevad kaotsi. Kas avada teine profiil?',
+            en: 'Unsaved changes will be lost. Open another profile?',
+            ru: 'Несохранённые изменения будут потеряны. Открыть другой профиль?',
+        },
 
         habitsOptions: {
             title: {

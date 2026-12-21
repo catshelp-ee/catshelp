@@ -3,16 +3,16 @@ import { Input } from '@components/ui/input.tsx';
 import { Label } from '@components/ui/label.tsx';
 import { Textarea } from '@components/ui/textarea.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
-import type { AdminProfile } from '@interfaces/admin-profile.ts';
+import type { Profile } from '@interfaces/profile.ts';
 import React, { useRef } from 'react';
 
 const CatBlogPost: React.FC<{
-    selectedCat: AdminProfile;
-    setSelectedCat: React.Dispatch<React.SetStateAction<AdminProfile | null>>;
+    selectedCat: Profile;
+    setSelectedCat: React.Dispatch<React.SetStateAction<Profile | null>>;
 }> = ({ selectedCat, setSelectedCat }) => {
     const { t } = useTranslation();
     const descriptionRef = useRef<HTMLTextAreaElement>(null);
-    const setValue = <K extends keyof AdminProfile>(key: K, value: AdminProfile[K]) => {
+    const setValue = <K extends keyof Profile>(key: K, value: Profile[K]) => {
         setSelectedCat({ ...selectedCat, [key]: value });
     };
 

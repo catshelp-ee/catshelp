@@ -206,7 +206,7 @@ class SyncAnimalsFromSheets extends TransactionalCommand
             $visitDate = $visitDate ?? now()->subYear();
 
             Treatment::updateOrCreate(
-                ['animal_id' => $animal->id, 'treatment_name' => $treatmentName],
+                ['animal_id' => $animal->id, 'treatment_type' => $treatmentName],
                 [
                     'visit_date'      => $visitDate,
                     'next_visit_date' => $visitDate->copy()->addYear(),

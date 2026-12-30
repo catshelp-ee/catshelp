@@ -1,7 +1,7 @@
 import { Input } from '@components/ui/input.tsx';
 import { Textarea } from '@components/ui/textarea.tsx';
 import { useTranslation } from '@hooks/use-translation.tsx';
-import { formatOptionValue, getCategoryKey } from '@utils/profile-utils.ts';
+import { formatOptionValue, isOlderThanOneYear } from '@utils/profile-utils.ts';
 import React from 'react';
 
 import { careStatusOptions } from './care-status.ts';
@@ -16,7 +16,6 @@ const locationTypeOptions = ['HOIUKODU', 'KASSITUBA', 'ÕUES'];
 /** "Põhiandmed": identification, location, foster home and basic info. */
 const CatBaseInfo: React.FC<CatSectionProps> = ({ mainInfo, setValue }) => {
     const { t } = useTranslation();
-    const categoryKey = getCategoryKey(mainInfo.birthDate);
 
     return (
         <section>
@@ -31,7 +30,11 @@ const CatBaseInfo: React.FC<CatSectionProps> = ({ mainInfo, setValue }) => {
                     <Input value={mainInfo.rankNr || ''} disabled className="bg-gray-50" />
                 </Field>
                 <Field label={t('catDetails.category')}>
-                    <Input value={categoryKey ? t(categoryKey) : ''} disabled className="bg-gray-50" />
+                    <Input
+                        value={mainInfo.birthDate ? t(isOlderThanOneYear(mainInfo.birthDate) ? 'catDetails.over1Year' : 'catDetails.under1Year') : ''}
+                        disabled
+                        className="bg-gray-50"
+                    />
                 </Field>
 
                 {/* Row 2: Location & foster */}

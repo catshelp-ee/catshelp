@@ -1,6 +1,6 @@
 import { useTranslation } from '@hooks/use-translation.tsx';
 import type { Profile } from '@interfaces/profile.ts';
-import { formatOptionValue, getCategoryKey } from '@utils/profile-utils.ts';
+import { formatOptionValue, isOlderThanOneYear } from '@utils/profile-utils.ts';
 import React from 'react';
 
 import { careStatusOptions } from './care-status.ts';
@@ -16,7 +16,6 @@ const careStatusStyle: Record<string, string> = {
 const CatDetailsHeader: React.FC<{ selectedCat: Profile }> = ({ selectedCat }) => {
     const { t } = useTranslation();
     const profileImage = selectedCat.images ? selectedCat.images.find((img) => img.type === 'profile') : null;
-    const categoryKey = getCategoryKey(selectedCat.mainInfo.birthDate);
 
     return (
         <div className="bg-white rounded-xl border border-gray-200 p-6">
@@ -36,9 +35,9 @@ const CatDetailsHeader: React.FC<{ selectedCat: Profile }> = ({ selectedCat }) =
                             {t('catDetails.rescueId')}: {selectedCat.mainInfo.rankNr}
                         </p>
                         <div className="flex flex-wrap items-center gap-2">
-                            {categoryKey && (
+                            {selectedCat.mainInfo.birthDate && (
                                 <span className="text-sm px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full border border-gray-200">
-                                    {t('catDetails.category')}: {t(categoryKey)}
+                                    {t('catDetails.category')}: {t(isOlderThanOneYear(selectedCat.mainInfo.birthDate) ? 'catDetails.over1Year' : 'catDetails.under1Year')}
                                 </span>
                             )}
                             {selectedCat.mainInfo.status && (

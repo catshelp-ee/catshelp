@@ -21,7 +21,6 @@ export const animalsApi = {
     getAnimal: (animalId: number): Promise<Profile> => axios.get<Profile>(`/api/animals/${animalId}/profile`).then((r) => r.data),
     getAnimals: (): Promise<AnimalSummary[]> => axios.get<AnimalSummary[]>(`/api/animals`).then((r) => r.data),
 
-    /** Creates a new animal and resolves to its id. */
     createAnimal: (payload: CreateAnimalPayload): Promise<number> => axios.post<number>('/api/animals', payload, { withCredentials: true }).then((r) => r.data),
-    updateAnimal: (profile: Profile): Promise<Profile> => axios.put<Profile>('/api/animals', profile).then((r) => r.data),
+    updateAnimal: (cat: Profile): Promise<Profile> => axios.put<Profile>('/api/animals', cat).then((r) => r.data),
 };

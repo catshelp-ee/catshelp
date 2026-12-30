@@ -23,20 +23,12 @@ class TreatmentService
         self::DEWORMING_MEDICATION => '1 year',
     ];
 
-    /**
-     * Profile (mainInfo) keys per treatment type: the product given and the visit date.
-     */
     private const PROFILE_FIELDS = [
         self::COMPLEX_VACCINE => ['name' => 'complexVaccineName', 'date' => 'complexVaccineDate'],
         self::RABIES_VACCINE => ['name' => 'rabiesVaccineName', 'date' => 'rabiesVaccineDate'],
         self::DEWORMING_MEDICATION => ['name' => 'dewormingName', 'date' => 'lastDewormingDate'],
     ];
 
-    /**
-     * The animal's treatments keyed by treatment_type.
-     *
-     * @return Collection<string, Treatment>
-     */
     public static function byType(Animal $animal): Collection
     {
         return $animal->treatments()->get()->keyBy('treatment_type');
@@ -47,9 +39,6 @@ class TreatmentService
         return $visitDate?->copy()->add(self::INTERVALS[$treatmentType]);
     }
 
-    /**
-     * Saves the product names and visit dates from a profile update. Next visit dates are derived.
-     */
     public static function saveFromProfile(Animal $animal, array $mainInfo): void
     {
         foreach (self::PROFILE_FIELDS as $treatmentType => $fields) {
@@ -71,10 +60,6 @@ class TreatmentService
         }
     }
 
-    /**
-     * Upserts a treatment from the Google Sheets sync. Without a known visit date the next visit is due now,
-     * so a reminder is created for it.
-     */
     public static function syncFromSheet(Animal $animal, string $treatmentType, ?Carbon $visitDate): void
     {
         $nextVisitDate = $visitDate ? self::nextVisitDate($treatmentType, $visitDate) : now();

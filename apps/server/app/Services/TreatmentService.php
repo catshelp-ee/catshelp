@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Models\Animal;
-use App\Models\Treatment;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
@@ -58,20 +57,6 @@ class TreatmentService
             }
             $treatment->save();
         }
-    }
-
-    public static function syncFromSheet(Animal $animal, string $treatmentType, ?Carbon $visitDate): void
-    {
-        $nextVisitDate = $visitDate ? self::nextVisitDate($treatmentType, $visitDate) : now();
-
-        Treatment::updateOrCreate(
-            ['animal_id' => $animal->id, 'treatment_type' => $treatmentType],
-            [
-                'visit_date' => $visitDate ?? now()->subYear(),
-                'next_visit_date' => $nextVisitDate,
-                'active' => true,
-            ]
-        );
     }
 
     private static function date(?string $value): ?Carbon

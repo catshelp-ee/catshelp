@@ -6,6 +6,7 @@ use App\Console\TransactionalCommand;
 use App\Models\Animal;
 use App\Models\Reminder;
 use App\Models\Treatment;
+use App\Services\TreatmentService;
 use Carbon\Carbon;
 
 class CreateRemindersFromTreatments extends TransactionalCommand
@@ -14,12 +15,12 @@ class CreateRemindersFromTreatments extends TransactionalCommand
     protected $description = 'Create reminders for treatments whose next visit date is approaching or that are missing';
 
     /**
-     * treatment_name => [reminder type, how long before next_visit_date the reminder is created].
+     * treatment_type => [reminder type, how long before next_visit_date the reminder is created].
      */
     private const TREATMENT_REMINDERS = [
-        'COMPLEX_VACCINE'      => ['type' => 'VAC',        'lead' => '1 month'],
-        'RABIES_VACCINE'       => ['type' => 'RABIES-VAC', 'lead' => '1 month'],
-        'DEWORMING_MEDICATION' => ['type' => 'DEWORM',     'lead' => '1 month'],
+        TreatmentService::COMPLEX_VACCINE      => ['type' => 'VAC',        'lead' => '1 month'],
+        TreatmentService::RABIES_VACCINE       => ['type' => 'RABIES-VAC', 'lead' => '1 month'],
+        TreatmentService::DEWORMING_MEDICATION => ['type' => 'DEWORM',     'lead' => '1 month'],
     ];
 
     private int $created = 0;
@@ -32,13 +33,13 @@ class CreateRemindersFromTreatments extends TransactionalCommand
         $animals = Animal::with(['treatments' => fn ($query) => $query
             ->where('active', true)
             ->whereNotNull('next_visit_date')
-            ->whereIn('treatment_name', array_keys(self::TREATMENT_REMINDERS)),
+            ->whereIn('treatment_type', array_keys(self::TREATMENT_REMINDERS)),
         ])->get();
 
         foreach ($animals as $animal) {
-            foreach (self::TREATMENT_REMINDERS as $treatmentName => $config) {
+            foreach (self::TREATMENT_REMINDERS as $treatmentType => $config) {
                 /** @var Treatment|null $treatment */
-                $treatment = $animal->treatments->firstWhere('treatment_name', $treatmentName);
+                $treatment = $animal->treatments->firstWhere('treatment_type', $treatmentType);
 
                 if ($treatment === null) {
                     $this->createMissingTreatmentReminder($animal->id, $config['type'], $now);

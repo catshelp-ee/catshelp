@@ -18,10 +18,20 @@ class User extends Authenticatable
         'citizenship',
         'role',
         'created_at',
+        'location',
+        'foster_home_start_date',
+        'foster_home_end_date',
+        'catshelp_mentor_id',
     ];
 
-    public function fosterHome()
+    protected $casts = [
+        'foster_home_start_date' => 'datetime',
+        'foster_home_end_date' => 'datetime',
+    ];
+
+    public function animals()
     {
-        return $this->hasOne(FosterHome::class);
+        return $this->belongsToMany(Animal::class, 'animals_to_users')
+            ->withPivot('start_date', 'end_date');
     }
 }

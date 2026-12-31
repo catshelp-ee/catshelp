@@ -51,7 +51,7 @@ readonly class AnimalProfileMainInfoDTO
     {
         $animalRescue = $animal->rescues()->first();
         // Same pick as AnimalSummaryDTO, so the list and the profile show the same foster home.
-        $fosterHome = $animal->fosterHomes()->with('user')->first();
+        $fosterUser = $animal->users()->first();
         $treatments = TreatmentService::byType($animal);
         $complexVaccine = $treatments->get(TreatmentService::COMPLEX_VACCINE);
         $rabiesVaccine = $treatments->get(TreatmentService::RABIES_VACCINE);
@@ -78,7 +78,7 @@ readonly class AnimalProfileMainInfoDTO
             spayedOrNeutered: $animal->spayed_neutered ?? '',
             locationType: $animal->location_type ?? '',
             town: $animal->town ?? '',
-            fosterHomeName: $fosterHome?->user?->full_name ?? '',
+            fosterHomeName: $fosterUser?->full_name ?? '',
             imageLink: $animal->image_link ?? '',
             catRoomArrivalDate: $animal->cat_room_arrival_date?->format('Y-m-d'),
             adoptionDate: $animal->adoption_date?->format('Y-m-d'),
